@@ -33,7 +33,7 @@ function FacebookMark({ className }: { className?: string }) {
 /**
  * The footer, kept short at the owner's request: the logo with the tagline
  * and one line under it, the header's four links plus the Services, Service
- * area, Financing and Reviews pages under a "Navigation" label (added 6 December 2026
+ * area, Financing, Reviews and Join our team pages under a "Navigation" label (added 6 December 2026
  * so every page links the two indexes and the financing guide), phone, email and the Instagram, Facebook and
  * BBB profiles as small outlined buttons under "Contact", then the legal
  * line with the policies. The
@@ -62,6 +62,7 @@ export function Footer() {
                 { label: "Service area", href: "/service-area" },
                 { label: "Financing", href: "/financing" },
                 { label: "Reviews", href: "/reviews" },
+                { label: "Join our team", href: "/join-our-team" },
               ].map((item) => (
                 <li key={item.href}>
                   <Link href={item.href} className={bigLink}>

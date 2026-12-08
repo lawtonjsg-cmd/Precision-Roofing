@@ -1,9 +1,10 @@
 import { serviceOptions, type ServiceOption } from "@/data/services";
 
 /**
- * Shared validation for the message form (client and server): the previous
- * site's five fields plus a honeypot. Written by hand so the form pages,
- * which are also the ad landing pages, ship no validation library.
+ * Shared validation for the site's forms (client and server): the message
+ * form's five fields plus a honeypot, and the Join our team form's three.
+ * Written by hand so the form pages, which are also the ad landing pages,
+ * ship no validation library.
  */
 export type Lead = {
   fullName: string;
@@ -28,44 +29,104 @@ export type LeadParse =
   /** `honeypot` is true when the hidden field was filled in: treat the sender as a bot. */
   | { ok: false; errors: LeadErrors; honeypot: boolean };
 
+/** The Join our team form: contact details and an optional message. */
+export type Applicant = {
+  fullName: string;
+  phone: string;
+  email: string;
+  message: string;
+  company: string;
+};
+
+export type ApplicantField = Exclude<keyof Applicant, "company">;
+export type ApplicantErrors = Partial<Record<ApplicantField, string>>;
+export type ApplicantParse = { ok: true; applicant: Applicant } | { ok: false; errors: ApplicantErrors; honeypot: boolean };
+
 /** Practical email check (the pattern Zod 4 uses). */
 const emailPattern = /^(?:[A-Za-z0-9_'+\-]+\.)*[A-Za-z0-9_'+\-]*[A-Za-z0-9_+-]@(?:[A-Za-z0-9][A-Za-z0-9\-]*\.)+[A-Za-z]{2,}$/;
 const phonePattern = /^[+()\d\s.-]+$/;
+
+type Checked = { value: string; error?: undefined } | { value?: undefined; error: string };
 
 /** A trimmed string, or undefined when the value is missing or not text. */
 function text(value: unknown): string | undefined {
   return typeof value === "string" ? value.trim() : undefined;
 }
 
-/** Validate a raw form or JSON body. Every field is trimmed; messages are the ones shown to the visitor. */
+function checkName(raw: unknown): Checked {
+  const value = text(raw);
+  if (value === undefined || value.length < 2) return { error: "Enter your full name." };
+  if (value.length > 120) return { error: "That name is too long." };
+  return { value };
+}
+
+function checkPhone(raw: unknown): Checked {
+  const value = text(raw);
+  if (value === undefined || value.length < 7) return { error: "Enter a phone number we can call." };
+  if (value.length > 30) return { error: "That phone number is too long." };
+  if (!phonePattern.test(value)) return { error: "Use digits, spaces, dashes or parentheses only." };
+  return { value };
+}
+
+function checkEmail(raw: unknown): Checked {
+  const value = text(raw);
+  if (value === undefined || !emailPattern.test(value)) return { error: "Enter a valid email address." };
+  if (value.length > 200) return { error: "That email is too long." };
+  return { value };
+}
+
+/** An optional free-text field: missing counts as empty. */
+function checkMessage(raw: unknown, tooLong: string): Checked {
+  const value = raw === undefined ? "" : text(raw);
+  if (value === undefined) return { error: "Enter the details as text." };
+  if (value.length > 2000) return { error: tooLong };
+  return { value };
+}
+
+function filled(raw: unknown): boolean {
+  return raw !== undefined && raw !== "";
+}
+
+/** Validate a raw form or JSON body for the message form. Every field is trimmed; messages are the ones shown to the visitor. */
 export function parseLead(raw: unknown): LeadParse {
   const input = (raw && typeof raw === "object" ? raw : {}) as Record<string, unknown>;
   const errors: LeadErrors = {};
 
-  const fullName = text(input.fullName);
-  if (fullName === undefined || fullName.length < 2) errors.fullName = "Enter your full name.";
-  else if (fullName.length > 120) errors.fullName = "That name is too long.";
-
-  const phone = text(input.phone);
-  if (phone === undefined || phone.length < 7) errors.phone = "Enter a phone number we can call.";
-  else if (phone.length > 30) errors.phone = "That phone number is too long.";
-  else if (!phonePattern.test(phone)) errors.phone = "Use digits, spaces, dashes or parentheses only.";
-
-  const email = text(input.email);
-  if (email === undefined || !emailPattern.test(email)) errors.email = "Enter a valid email address.";
-  else if (email.length > 200) errors.email = "That email is too long.";
-
+  const fullName = checkName(input.fullName);
+  if (fullName.error) errors.fullName = fullName.error;
+  const phone = checkPhone(input.phone);
+  if (phone.error) errors.phone = phone.error;
+  const email = checkEmail(input.email);
+  if (email.error) errors.email = email.error;
   const service = (serviceOptions as readonly string[]).includes(input.service as string) ? (input.service as ServiceOption) : undefined;
   if (!service) errors.service = "Choose the service you need.";
+  const details = checkMessage(input.details, "Keep the details under 2,000 characters.");
+  if (details.error) errors.details = details.error;
+  const honeypot = filled(input.company);
 
-  const details = input.details === undefined ? "" : text(input.details);
-  if (details === undefined) errors.details = "Enter the details as text.";
-  else if (details.length > 2000) errors.details = "Keep the details under 2,000 characters.";
+  if (!honeypot && fullName.value !== undefined && phone.value !== undefined && email.value !== undefined && service && details.value !== undefined) {
+    return { ok: true, lead: { fullName: fullName.value, phone: phone.value, email: email.value, service, details: details.value, company: "" } };
+  }
+  return { ok: false, errors, honeypot };
+}
 
-  const honeypot = input.company !== undefined && input.company !== "";
+/** Validate the Join our team form: name, phone and email, plus an optional message. */
+export function parseApplicant(raw: unknown): ApplicantParse {
+  const input = (raw && typeof raw === "object" ? raw : {}) as Record<string, unknown>;
+  const errors: ApplicantErrors = {};
 
-  if (!honeypot && fullName !== undefined && phone !== undefined && email !== undefined && service && details !== undefined && Object.keys(errors).length === 0) {
-    return { ok: true, lead: { fullName, phone, email, service, details, company: "" } };
+  const fullName = checkName(input.fullName);
+  if (fullName.error) errors.fullName = fullName.error;
+  const phone = checkPhone(input.phone);
+  if (phone.error) errors.phone = phone.error;
+  const email = checkEmail(input.email);
+  if (email.error) errors.email = email.error;
+  const message = checkMessage(input.message, "Keep the message under 2,000 characters.");
+  if (message.error) errors.message = message.error;
+  const honeypot = filled(input.company);
+
+  if (!honeypot && fullName.value !== undefined && phone.value !== undefined && email.value !== undefined && message.value !== undefined) {
+    return { ok: true, applicant: { fullName: fullName.value, phone: phone.value, email: email.value, message: message.value, company: "" } };
   }
   return { ok: false, errors, honeypot };
 }

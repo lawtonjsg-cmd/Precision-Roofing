@@ -5,7 +5,7 @@ import { services } from "@/data/services";
 import { absoluteUrl } from "@/lib/site";
 
 /** Date of the last content change. Update it when pages change materially. */
-const lastModified = new Date("2026-12-06");
+const lastModified = new Date("2026-12-07");
 
 type Entry = { path: string; priority: number; changeFrequency: "weekly" | "monthly" | "yearly" };
 
@@ -24,6 +24,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { path: "/about", priority: 0.6, changeFrequency: "monthly" },
     { path: "/reviews", priority: 0.6, changeFrequency: "monthly" },
     { path: "/contact", priority: 0.7, changeFrequency: "monthly" },
+    { path: "/join-our-team", priority: 0.3, changeFrequency: "yearly" },
     { path: "/privacy-policy", priority: 0.2, changeFrequency: "yearly" },
     { path: "/terms", priority: 0.2, changeFrequency: "yearly" },
   ];

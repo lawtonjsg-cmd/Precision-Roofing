@@ -8,8 +8,8 @@ import { InspectionForm } from "@/components/site/form/inspection-form";
 
 const label = "font-sans text-small font-medium tracking-[0.04em] text-khaki";
 
-/** One way to reach the company: a khaki icon, a small label and the value. */
-function Row({ icon: Icon, term, children }: { icon: ComponentType<{ className?: string; "aria-hidden"?: boolean | "true" }>; term: string; children: ReactNode }) {
+/** One way to reach the company: a khaki icon, a small label and the value. Shared with the Join our team page. */
+export function ContactRow({ icon: Icon, term, children }: { icon: ComponentType<{ className?: string; "aria-hidden"?: boolean | "true" }>; term: string; children: ReactNode }) {
   return (
     <li className="flex gap-4">
       <Icon className="mt-1 size-5 shrink-0 text-khaki" aria-hidden="true" />
@@ -55,23 +55,23 @@ export function ContactPanel({
             {title}
           </Tag>
           <ul className="mt-8 grid gap-6">
-            <Row icon={Phone} term="Phone">
+            <ContactRow icon={Phone} term="Phone">
               <a href={business.phone.href} className="tabular inline-flex min-h-11 items-center no-underline hover:underline hover:decoration-khaki/60 hover:underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-khaki">
                 {business.phone.display}
               </a>
-            </Row>
-            <Row icon={Mail} term="Email">
+            </ContactRow>
+            <ContactRow icon={Mail} term="Email">
               <a href={`mailto:${business.email}`} className="inline-flex min-h-11 items-center no-underline [overflow-wrap:anywhere] hover:underline hover:decoration-khaki/60 hover:underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-khaki">
                 {business.email}
               </a>
-            </Row>
-            <Row icon={Clock} term="Hours">
+            </ContactRow>
+            <ContactRow icon={Clock} term="Hours">
               {business.hours.map((h) => (
                 <span key={h.days} className="block">
                   {h.days}: {h.hours}
                 </span>
               ))}
-            </Row>
+            </ContactRow>
           </ul>
           <div className="mt-8 flex flex-wrap gap-3">
             <CallLink href={business.phone.href} display={business.phone.display} variant="khaki" />

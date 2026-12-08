@@ -19,7 +19,7 @@ const sections: LegalSection[] = [
   {
     title: "What we collect",
     paragraphs: [
-      "When you request an inspection or send a message through this site, we collect what you type into the form: your name, phone number, email address, the property address, the service you are asking about, and any details you add. We use it to call or email you back, schedule the inspection, and prepare your estimate.",
+      "When you request an inspection, send a message or send your details through the Join our team page on this site, we collect what you type into the form: your name, phone number, email address, the property address, the service you are asking about, and any details you add. We use it to call or email you back, schedule the inspection, prepare your estimate, or follow up about working with us.",
       "If you call us from a link on the site, your phone carrier connects the call as usual. We do not record calls through the website.",
     ],
   },
