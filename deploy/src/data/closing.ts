@@ -8,7 +8,7 @@ import { photo } from "@/media";
  * contact pages, the Services index and the area pages' closing section, not here.
  */
 export const closingInvite = {
-  heading: "Have a project in mind?",
+  heading: "Have a roofing project in mind?",
   line: "We welcome the right conversations. Reach out and tell us about your project.",
   action: { label: "Start a conversation", href: "/contact" },
   /** A finished roof the company has published. */

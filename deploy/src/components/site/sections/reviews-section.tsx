@@ -15,7 +15,7 @@ export function ReviewsSection({
   limit = 4,
   ground = "paper",
   eyebrow = "Feedback",
-  title = "What customers say about our work.",
+  title = "What Alabama homeowners say about our roofing work.",
   id = "reviews-title",
   allHref = "/reviews",
 }: {

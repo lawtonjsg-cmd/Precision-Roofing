@@ -1,7 +1,7 @@
 import { NextRequest } from "next/server";
 import { Resend } from "resend";
 import { business } from "@/data/business";
-import { leadSchema, type Lead, type LeadField, type LeadResponse } from "@/lib/lead";
+import { parseLead, type Lead, type LeadResponse } from "@/lib/lead";
 
 /**
  * Inspection request endpoint.
@@ -96,18 +96,12 @@ export async function POST(request: NextRequest) {
     return json({ ok: false, reason: "bad_request" }, 400);
   }
 
-  const parsed = leadSchema.safeParse(raw);
-  if (!parsed.success) {
-    const errors: Partial<Record<LeadField, string>> = {};
-    for (const issue of parsed.error.issues) {
-      const key = issue.path[0] as LeadField | "company" | undefined;
-      if (key === "company") return json({ ok: true }); // honeypot filled: swallow silently
-      if (key && !errors[key]) errors[key] = issue.message;
-    }
-    return json({ ok: false, reason: "invalid", errors }, 400);
+  const parsed = parseLead(raw);
+  if (!parsed.ok) {
+    if (parsed.honeypot) return json({ ok: true }); // honeypot filled: swallow silently
+    return json({ ok: false, reason: "invalid", errors: parsed.errors }, 400);
   }
-  const lead = parsed.data;
-  if (lead.company) return json({ ok: true });
+  const lead = parsed.lead;
 
   const resendKey = process.env.RESEND_API_KEY;
   const web3Key = process.env.WEB3FORMS_ACCESS_KEY;

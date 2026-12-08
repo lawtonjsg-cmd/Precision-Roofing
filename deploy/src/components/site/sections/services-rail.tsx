@@ -59,7 +59,7 @@ export function ServicesRail() {
   return (
     <section aria-labelledby="services-rail-title" className="theme-navy bg-navy">
       <h2 id="services-rail-title" className="sr-only">
-        Services
+        Roofing services across Alabama: roof replacement, roof repair, storm damage and metal roofing
       </h2>
       <div ref={trackRef} className="rail-track" style={{ "--rail-count": services.length } as CSSProperties}>
         <div ref={panelRef} className="rail-panel">

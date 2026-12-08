@@ -27,9 +27,7 @@ export function FeaturedProject() {
     <section aria-labelledby="featured-title" className="theme-navy bg-navy">
       <div className="container-site section-y">
         <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-2">
-          <h2 id="featured-title" className="text-small font-medium tracking-[0.04em] text-khaki">
-            Featured project
-          </h2>
+          <p className="text-small font-medium tracking-[0.04em] text-khaki">Featured project</p>
           <Link href="/projects" className="inline-flex min-h-11 items-center gap-1 text-small font-medium text-khaki">
             See all our work
             <ArrowUpRight className="size-4" aria-hidden="true" />
@@ -58,7 +56,7 @@ export function FeaturedProject() {
               </p>
             </div>
             <div className="mt-5 transition-opacity duration-(--duration-panel) ease-(--ease-standard) motion-reduce:transition-none hoverable:absolute hoverable:inset-0 hoverable:mt-0 hoverable:flex hoverable:flex-col hoverable:justify-end hoverable:rounded-xs hoverable:bg-navy/65 hoverable:p-6 hoverable:opacity-0 hoverable:group-hover/feature:opacity-100 hoverable:group-focus-visible/feature:opacity-100 lg:hoverable:p-12">
-              <h3 className="font-display max-w-3xl text-h3 text-on-navy sm:text-h2">{project.title}</h3>
+              <h2 id="featured-title" className="font-display max-w-3xl text-h3 text-on-navy sm:text-h2">{project.title}</h2>
               <p className="measure mt-3 text-body text-on-navy-muted">{project.summary}</p>
               <dl className="mt-5 flex flex-wrap gap-x-8 gap-y-3 sm:mt-6">
                 {specs.map((s) => (

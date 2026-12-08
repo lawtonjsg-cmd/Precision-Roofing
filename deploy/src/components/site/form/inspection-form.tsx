@@ -4,7 +4,7 @@ import { useId, useRef, useState, type FormEvent } from "react";
 import { ChevronDown } from "lucide-react";
 import { business } from "@/data/business";
 import { serviceOptions } from "@/data/services";
-import { leadSchema, type Lead, type LeadField, type LeadResponse } from "@/lib/lead";
+import { parseLead, type Lead, type LeadField, type LeadResponse } from "@/lib/lead";
 import { trackLead } from "@/lib/tracking";
 import { cn } from "@/lib/utils";
 import { Button } from "@/components/site/cta";
@@ -111,14 +111,9 @@ export function InspectionForm({
     e.preventDefault();
     const form = e.currentTarget;
     const data = Object.fromEntries(new FormData(form).entries());
-    const parsed = leadSchema.safeParse(data);
-    if (!parsed.success) {
-      const next: Errors = {};
-      for (const issue of parsed.error.issues) {
-        const key = issue.path[0] as LeadField;
-        if (key && !next[key]) next[key] = issue.message;
-      }
-      setErrors(next);
+    const parsed = parseLead(data);
+    if (!parsed.ok) {
+      setErrors(parsed.errors);
       setStatus("idle");
       requestAnimationFrame(() => summaryRef.current?.focus());
       return;
@@ -126,9 +121,9 @@ export function InspectionForm({
     setErrors({});
     setStatus("submitting");
     try {
-      const outcome = web3FormsKey ? await sendToWeb3Forms(parsed.data, web3FormsKey) : await sendToSite(parsed.data);
+      const outcome = web3FormsKey ? await sendToWeb3Forms(parsed.lead, web3FormsKey) : await sendToSite(parsed.lead);
       if (outcome.ok) {
-        trackLead({ email: parsed.data.email, phone: parsed.data.phone });
+        trackLead({ email: parsed.lead.email, phone: parsed.lead.phone });
         setStatus("sent");
         return;
       }

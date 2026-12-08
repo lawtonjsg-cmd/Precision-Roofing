@@ -32,7 +32,7 @@ function caption(a: ServiceArea) {
 export function AreasStepper({
   id = "areas-title",
   eyebrow = "Service area",
-  title = "Working across Alabama",
+  title = "Roofing across Alabama",
   indexLink = { label: "Every town we list, by region", href: "/service-area" },
 }: {
   id?: string;

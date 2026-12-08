@@ -23,7 +23,7 @@ export function Logo({ tone = "light", className, priority }: { tone?: "light" |
       aria-label={business.name + ", home"}
     >
       <span className="relative block aspect-[745/636] h-14 overflow-hidden lg:h-[4.25rem]">
-        <Image src={img.src} alt="" fill sizes="96px" quality={85} preload={priority || undefined} className="scale-[1.375] object-cover" />
+        <Image src={img.src} alt={business.name} fill sizes="96px" quality={85} preload={priority || undefined} className="scale-[1.375] object-cover" />
       </span>
     </Link>
   );

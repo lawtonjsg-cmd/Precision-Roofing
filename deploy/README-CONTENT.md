@@ -135,8 +135,8 @@ With neither set the visitor sees "Our online form is not connected yet" with th
 - Any new photo has alt text and no private details.
 - No new claim went in that the company has not published.
 
-Deploying to the production domain is a decision for the company; previews on Vercel are safe to share because they cannot be indexed.
+The site has been live on the production domain since 7 December 2026; previews on Vercel are safe to share because they cannot be indexed.
 
 ## Deploying a change
 
-The GitHub repo the Vercel project builds from is cloned at `/Users/coopdaddy/Desktop/Precision-Roofing-deploy`, with the site inside its `deploy` folder (the project's Root Directory on Vercel). To release a change: commit it in this folder, copy the committed tree into the clone with `git archive HEAD | tar -x -C /Users/coopdaddy/Desktop/Precision-Roofing-deploy/deploy`, commit there and push `main` (or upload the `deploy` folder's contents into the repo's `deploy` folder on GitHub). Vercel builds production from `main`; any other branch gives a preview. Form delivery needs `NEXT_PUBLIC_WEB3FORMS_ACCESS_KEY` set in the Vercel project. The Deploying section of `IMPLEMENTATION-SUMMARY.md` has the detail.
+The GitHub repo the Vercel project builds from is cloned at `/Users/coopdaddy/Desktop/Precision-Roofing-deploy`, with the site inside its `deploy` folder (the project's Root Directory on Vercel). To release a change: commit it in this folder, copy the committed tree into the clone with `git archive HEAD | tar -x -C /Users/coopdaddy/Desktop/Precision-Roofing-deploy/deploy`, commit there and push `main` (the GitHub CLI is signed in on this Mac, so no password is asked). Vercel builds production from `main` in under a minute; any other branch gives a preview, and a failed build leaves the live site untouched. Form delivery uses `NEXT_PUBLIC_WEB3FORMS_ACCESS_KEY`, which is set in the Vercel project. The Deploying section of `IMPLEMENTATION-SUMMARY.md` has the detail.

@@ -4,14 +4,6 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useState, useSyncExternalStore } from "react";
 import { Menu } from "lucide-react";
-import {
-  NavigationMenu,
-  NavigationMenuContent,
-  NavigationMenuItem,
-  NavigationMenuLink,
-  NavigationMenuList,
-  NavigationMenuTrigger,
-} from "@/components/ui/navigation-menu";
 import { Sheet, SheetClose, SheetContent, SheetDescription, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
 import { headerNav, type NavItem } from "@/data/nav";
 import { cn } from "@/lib/utils";
@@ -34,50 +26,36 @@ function subscribeScroll(onChange: () => void) {
 const readScrolled = () => window.scrollY > 24;
 const serverScrolled = () => false;
 
-/** The desktop navigation list. Supports dropdown items (`kind: "menu"`) should one return. */
+/**
+ * The desktop navigation: plain links, no menu library. A dropdown item
+ * (`kind: "menu"`), should one return, opens its sub-links on hover and on
+ * keyboard focus with CSS alone.
+ */
 function NavGroup({ items, label, className }: { items: NavItem[]; label: string; className?: string }) {
   const pathname = usePathname();
   return (
-    <NavigationMenu viewport={false} className={cn("hidden lg:flex", className)} aria-label={label}>
-      <NavigationMenuList className="gap-1 xl:gap-2">
-        {items.map((item) =>
-          item.kind === "link" ? (
-            <NavigationMenuItem key={item.href}>
-              <NavigationMenuLink asChild className={cn(linkBase, "p-0 px-2 xl:px-3 hover:bg-transparent focus:bg-transparent data-active:bg-transparent")}>
-                <Link href={item.href} aria-current={isActive(pathname, item.href) ? "page" : undefined} className={cn(isActive(pathname, item.href) && activeLink)}>
-                  {item.label}
-                </Link>
-              </NavigationMenuLink>
-            </NavigationMenuItem>
-          ) : (
-            <NavigationMenuItem key={item.href}>
-              <NavigationMenuTrigger
-                className={cn(
-                  linkBase,
-                  "h-auto rounded-xs bg-transparent hover:bg-transparent focus:bg-transparent data-open:bg-transparent data-open:text-on-navy data-popup-open:bg-transparent focus-visible:ring-0",
-                  isActive(pathname, item.href) && activeLink,
-                )}
-              >
-                {item.label}
-              </NavigationMenuTrigger>
-              <NavigationMenuContent className="min-w-[15rem] rounded-xs! md:w-max bg-navy-700! p-2 text-on-navy shadow-none! ring-0! group-data-[viewport=false]/navigation-menu:mt-0 group-data-[viewport=false]/navigation-menu:rounded-xs">
-                <ul className="grid gap-0.5">
-                  {item.items.map((sub) => (
-                    <li key={sub.href}>
-                      <NavigationMenuLink asChild className="rounded-xs p-0 hover:bg-navy-600 focus:bg-navy-600 focus-visible:ring-0 focus-visible:outline-2 focus-visible:outline-khaki">
-                        <Link href={sub.href} className="block px-3 py-2.5 text-small font-medium whitespace-nowrap text-on-navy" aria-current={isActive(pathname, sub.href) ? "page" : undefined}>
-                          {sub.label}
-                        </Link>
-                      </NavigationMenuLink>
-                    </li>
-                  ))}
-                </ul>
-              </NavigationMenuContent>
-            </NavigationMenuItem>
-          ),
-        )}
-      </NavigationMenuList>
-    </NavigationMenu>
+    <nav aria-label={label} className={cn("hidden lg:block", className)}>
+      <ul className="flex items-center gap-1 xl:gap-2">
+        {items.map((item) => (
+          <li key={item.href} className="group/nav relative">
+            <Link href={item.href} aria-current={isActive(pathname, item.href) ? "page" : undefined} className={cn(linkBase, isActive(pathname, item.href) && activeLink)}>
+              {item.label}
+            </Link>
+            {item.kind === "menu" ? (
+              <ul className="invisible absolute top-full left-0 z-50 grid min-w-[15rem] gap-0.5 rounded-xs bg-navy-700 p-2 text-on-navy opacity-0 transition-opacity duration-(--duration-micro) group-hover/nav:visible group-hover/nav:opacity-100 group-focus-within/nav:visible group-focus-within/nav:opacity-100">
+                {item.items.map((sub) => (
+                  <li key={sub.href}>
+                    <Link href={sub.href} className="block rounded-xs px-3 py-2.5 text-small font-medium whitespace-nowrap text-on-navy hover:bg-navy-600 focus-visible:outline-2 focus-visible:outline-khaki" aria-current={isActive(pathname, sub.href) ? "page" : undefined}>
+                      {sub.label}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            ) : null}
+          </li>
+        ))}
+      </ul>
+    </nav>
   );
 }
 

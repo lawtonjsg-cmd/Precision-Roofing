@@ -33,7 +33,7 @@ export default function HomePage() {
       <FeaturedProject />
       <ReviewsSection ground="navy" limit={4} />
       <AreasStepper />
-      <FaqSection items={homeFaqs} tone="navy" eyebrow="FAQ" title="Straight answers to the questions we hear most." />
+      <FaqSection items={homeFaqs} tone="navy" eyebrow="FAQ" title="Straight answers to the roofing questions we hear most." />
       <ClosingInvite />
       <JsonLd data={faqJsonLd(homeFaqs)} />
     </>

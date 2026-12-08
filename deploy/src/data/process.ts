@@ -6,7 +6,7 @@
 export type Step = { title: string; text: string };
 
 export const processEyebrow = "Our process";
-export const processTitle = "Steps taken to get your project done right.";
+export const processTitle = "Steps taken to get your roof replacement or repair done right.";
 
 export const processSteps: Step[] = [
   {
