@@ -122,21 +122,21 @@ export const serviceAreas: ServiceArea[] = [
   {
     slug: "auburn-opelika",
     href: "/auburn-opelika",
-    name: "Auburn and Opelika",
+    name: "Opelika and Auburn",
     region: "Lee County",
     counties: ["Lee", "Russell", "Chambers", "Macon"],
-    h1: "Roofing contractor in Auburn and Opelika, AL",
-    metaTitle: "Roofing Contractor in Auburn and Opelika, AL | Precision Roofing",
+    h1: "Roofers in Opelika and Auburn, AL",
+    metaTitle: "Roofers in Opelika and Auburn, AL | Precision Roofing",
     metaDescription:
-      "Opelika-based, licensed and insured roofer for Auburn, Opelika and Lee County. Roof replacement, repair and storm claims. Free inspections: (334) 318-7255.",
+      "Opelika roofers, licensed and insured, serving Auburn and Lee County. Roof replacement, repair, storm and hail damage. Free inspections: (334) 318-7255.",
     intro: [
-      "Precision Roofing Alabama is based in Opelika, so Lee County is home. We serve Auburn, Opelika and the surrounding communities with the same crew and the same standard we bring everywhere else in the state: no subcontracted strangers, no vanishing act after the deposit.",
+      "Precision Roofing Alabama is an Opelika roofing company, so Lee County is home. Our roofers serve Opelika, Auburn and the surrounding communities with the same crew and the same standard we bring everywhere else in the state: no subcontracted strangers, no vanishing act after the deposit.",
       "Lee County roofs deal with long humid summers that drive algae streaking and decking moisture, plus the hail and wind events that track through east Alabama each spring. We inspect the full system, shingles, flashing, valleys, boots and ventilation, because roofs that fail early usually fail at a detail, not in the field.",
     ],
     note: "Our home base. Long humid summers drive algae streaking and decking moisture across Lee County, so we inspect the whole system.",
     towns: [
-      "Auburn",
       "Opelika",
+      "Auburn",
       "Phenix City",
       "Smiths Station",
       "Salem",
