@@ -11,6 +11,14 @@ const smallLink = "inline-flex min-h-11 items-center py-1 no-underline hover:tex
 const socialButton =
   "inline-flex size-11 items-center justify-center rounded-xs border border-on-navy/40 text-on-navy transition-[background-color,border-color] duration-(--duration-micro) ease-(--ease-standard) hover:border-on-navy hover:bg-on-navy/10 focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-khaki motion-reduce:transition-none";
 
+/** Profiles listed as plain text under the icon row (no inline mark drawn for them). */
+const textProfiles = [
+  { label: "BBB", ariaLabel: "BBB business profile", href: business.social.bbb },
+  { label: "Yelp", ariaLabel: "Yelp page", href: business.social.yelp },
+  { label: "Nextdoor", ariaLabel: "Nextdoor business page", href: business.social.nextdoor },
+  { label: "Houzz", ariaLabel: "Houzz profile", href: business.social.houzz },
+] as const;
+
 /** Brand marks drawn inline (the icon set carries none): 24-unit, 2px strokes in the current color. */
 function InstagramMark({ className }: { className?: string }) {
   return (
@@ -18,6 +26,16 @@ function InstagramMark({ className }: { className?: string }) {
       <rect x="2" y="2" width="20" height="20" rx="5" ry="5" />
       <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
       <line x1="17.5" y1="6.5" x2="17.51" y2="6.5" />
+    </svg>
+  );
+}
+
+function LinkedInMark({ className }: { className?: string }) {
+  return (
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round" className={className} aria-hidden="true">
+      <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z" />
+      <rect x="2" y="9" width="4" height="12" />
+      <circle cx="4" cy="4" r="2" />
     </svg>
   );
 }
@@ -87,7 +105,7 @@ export function Footer() {
                 </a>
               </li>
             </ul>
-            <ul className="mt-5 flex gap-3" aria-label="Profiles">
+            <ul className="mt-5 flex flex-wrap gap-3" aria-label="Profiles">
               <li>
                 <a href={business.social.instagram} className={socialButton} aria-label="Instagram" rel="noopener noreferrer" target="_blank">
                   <InstagramMark className="size-5" />
@@ -99,16 +117,19 @@ export function Footer() {
                 </a>
               </li>
               <li>
-                <a
-                  href={business.social.bbb}
-                  className={`${socialButton} w-auto px-3 text-small font-semibold tracking-[0.04em] no-underline`}
-                  aria-label="BBB business profile"
-                  rel="noopener noreferrer"
-                  target="_blank"
-                >
-                  BBB
+                <a href={business.social.linkedin} className={socialButton} aria-label="LinkedIn" rel="noopener noreferrer" target="_blank">
+                  <LinkedInMark className="size-5" />
                 </a>
               </li>
+            </ul>
+            <ul className="mt-2 flex flex-wrap gap-x-4 text-small text-on-navy" aria-label="Business profiles">
+              {textProfiles.map((p) => (
+                <li key={p.href}>
+                  <a href={p.href} className={`${smallLink} font-medium`} aria-label={p.ariaLabel} rel="noopener noreferrer" target="_blank">
+                    {p.label}
+                  </a>
+                </li>
+              ))}
             </ul>
           </div>
         </div>

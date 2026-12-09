@@ -58,10 +58,22 @@ export const business = {
     // Profile URL is not known. Replace when the company supplies it.
     url: "https://share.google/7FlI95mMN9bzrb3Mh",
   },
+  /**
+   * Public profiles of the company. Every entry goes into the schema.org
+   * sameAs list; the footer links a chosen few. Only live, public pages belong
+   * here (Foursquare sits behind a login and Bing has not published yet), and
+   * each URL was read back from the live listing on 8 December 2026.
+   */
   social: {
     facebook: "https://www.facebook.com/profile.php?id=61584185714824",
     instagram: "https://www.instagram.com/precisionroofingal",
     bbb: "https://www.bbb.org/us/al/opelika/profile/roofing-contractors/precision-roofing-alabama-llc-0743-91828673",
+    linkedin: "https://www.linkedin.com/company/precision-roofing-alabama",
+    yelp: "https://www.yelp.com/biz/precision-roofing-opelika",
+    nextdoor: "https://nextdoor.com/pages/precision-roofing-alabama/",
+    houzz: "https://www.houzz.com/pro/contact9831",
+    buildzoom: "https://www.buildzoom.com/contractor/precision-roofing-alabama",
+    certainteed: "https://www.certainteed.com/profiles/precision-roofing-alabama",
   },
   serviceAreaSummary:
     "Montgomery, Birmingham, Huntsville, Auburn and Opelika, Baldwin County and the entire State of Alabama",

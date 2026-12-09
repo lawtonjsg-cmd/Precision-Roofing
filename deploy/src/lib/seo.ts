@@ -93,7 +93,7 @@ export function localBusinessJsonLd() {
         itemOffered: { "@type": "Service", name: s.name, serviceType: s.serviceType, url: absoluteUrl(s.href) },
       })),
     },
-    sameAs: [business.social.facebook, business.social.instagram, business.social.bbb],
+    sameAs: Object.values(business.social),
     priceRange: "$$",
     // No aggregateRating or review here: Google treats ratings a business
     // publishes about itself as self-serving and never shows them, and marking
