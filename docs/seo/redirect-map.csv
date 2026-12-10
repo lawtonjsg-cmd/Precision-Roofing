@@ -1,0 +1,21 @@
+source,destination,status,note
+/insurance-claims,/storm-damage,"301 (existing, REMOVE)",Remove: /insurance-claims becomes a live page again.
+/insurance-claims.html,/insurance-claims,301 (change target),Was /storm-damage; now points at the restored page.
+/project-spotlight,/projects,301 (keep),Old case-study page.
+/project-spotlight.html,/projects,301 (keep),
+/index.html,/,301 (keep),
+/about.html,/about,301 (keep),Legacy static-site URL.
+/financing.html,/financing,301 (keep),Legacy static-site URL.
+/roof-replacements.html,/roof-replacements,301 (keep),Legacy static-site URL.
+/roof-repairs.html,/roof-repairs,301 (keep),Legacy static-site URL.
+/storm-damage.html,/storm-damage,301 (keep),Legacy static-site URL.
+/repair-or-replace.html,/repair-or-replace,301 (keep),Legacy static-site URL.
+/metal-roofing.html,/metal-roofing,301 (keep),Legacy static-site URL.
+/montgomery.html,/montgomery,301 (keep),Legacy static-site URL.
+/birmingham.html,/birmingham,301 (keep),Legacy static-site URL.
+/huntsville.html,/huntsville,301 (keep),Legacy static-site URL.
+/auburn-opelika.html,/auburn-opelika,301 (keep),Legacy static-site URL.
+/baldwin-county.html,/baldwin-county,301 (keep),Legacy static-site URL.
+/service-area.html,/service-area,301 (keep),Legacy static-site URL.
+/contact.html,/contact,301 (keep),Legacy static-site URL.
+(no other URL changes),,,Every existing indexable URL keeps its address; the 20 new URLs need no redirects. Canonicals stay self-referencing; the sitemap gains the 20 URLs with per-URL lastModified dates.
