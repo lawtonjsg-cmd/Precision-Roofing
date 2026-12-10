@@ -1,13 +1,16 @@
 import Link from "next/link";
 import type { Metadata } from "next";
+import { cityPagesForService } from "@/data/city-pages";
 import { longPage } from "@/data/pages";
 import { serviceBySlug } from "@/data/services";
 import { photo } from "@/media";
-import { faqJsonLd, pageMetadata, serviceJsonLd } from "@/lib/seo";
+import { absoluteUrl } from "@/lib/site";
+import { faqJsonLd, pageMetadata, serviceJsonLd, serviceNodeJsonLd, webPageJsonLd } from "@/lib/seo";
 import { JsonLd } from "@/components/site/json-ld";
 import { ClosingInvite } from "@/components/site/sections/closing-invite";
 import { FaqSection } from "@/components/site/sections/faq-section";
 import { ProcessStepper } from "@/components/site/sections/process-stepper";
+import { LinkRows } from "./link-rows";
 import { Block, Figure, Opener, Rule } from "./navy-blocks";
 import { Points } from "./points";
 import { Paragraphs } from "./split";
@@ -31,7 +34,9 @@ export function LongPageView({ slug }: { slug: string }) {
   const page = longPage(slug);
   const img = photo(page.image);
   const service = page.serviceSlug ? serviceBySlug(page.serviceSlug) : undefined;
-  const crumbs = service
+  const cities = service ? cityPagesForService(service.slug) : [];
+  const crumbs =
+    service || page.section === "services"
     ? [
         { name: "Roofing services", path: "/services" },
         { name: page.name, path: page.path },
@@ -79,12 +84,25 @@ export function LongPageView({ slug }: { slug: string }) {
         </Block>
       ))}
 
+      {cities.length ? (
+        <Block
+          id="cities-title"
+          eyebrow="By city"
+          title={`${service?.name} by city`}
+          lead="What we see on roofs in each metro, and the roofs we have finished nearby."
+        >
+          <LinkRows items={cities.map((c) => ({ href: `/${c.slug}`, label: c.place, text: c.lead.split(". ")[0] + "." }))} ariaLabel={`${service?.name} by city`} />
+        </Block>
+      ) : null}
+
       <Rule />
       <FaqSection items={page.faqs} tone="navy" eyebrow="FAQ" title={page.faqTitle ?? "Questions homeowners ask"} />
 
       <ClosingInvite heading={page.cta.title} line={page.cta.lead} />
 
       {service ? <JsonLd data={serviceJsonLd(service, page.path)} /> : null}
+      {!service && page.serviceType ? <JsonLd data={serviceNodeJsonLd({ path: page.path, name: page.name, serviceType: page.serviceType, description: page.lead })} /> : null}
+      <JsonLd data={webPageJsonLd({ path: page.path, name: page.metaTitle, description: page.metaDescription, image: absoluteUrl(img.src.src) })} />
       <JsonLd data={faqJsonLd(page.faqs)} />
     </>
   );

@@ -43,7 +43,7 @@ export const services: Service[] = [
       "A full tear-off and rebuild to manufacturer spec, with the decking inspected board by board before a single shingle goes down. Most homes are finished in one day.",
     metaTitle: "Roof Replacement in Alabama | Precision Roofing",
     metaDescription:
-      "Full roof replacement across Alabama by a CertainTeed certified contractor. Most homes done in a day. Free inspection, written estimate, financing available.",
+      "Full roof replacement across Alabama by a CertainTeed certified contractor. Most homes done in a day. Free inspection, written estimate, financing.",
     image: "proj-dormer-ranch-aerial",
     serviceType: "Roof Replacement",
     cta: "See how roof replacement works",
@@ -66,12 +66,12 @@ export const services: Service[] = [
     slug: "storm-damage",
     href: "/storm-damage",
     name: "Storm & hail damage",
-    h1: "Storm & hail damage repair and insurance claim help in Alabama",
+    h1: "Storm and hail damage roof repair in Alabama",
     summary:
       "Hail bruising and wind-creased shingles are hard to see from the ground. We inspect for free, photograph every finding, and if it is worth a claim we document it and meet your adjuster on the roof. You keep control of the claim, as Alabama law requires.",
-    metaTitle: "Storm & Hail Damage Roofing and Claim Help in Alabama",
+    metaTitle: "Storm Damage Roof Repair in Alabama | Precision Roofing",
     metaDescription:
-      "Free storm and hail damage inspections in Alabama with photo documentation for your claim. We meet your adjuster on the roof. Call (334) 318-7255.",
+      "Free storm and hail damage roof inspections across Alabama with photos of every finding. Licensed, insured repair crew. Call (334) 318-7255.",
     image: "svc-insurance-photo2",
     serviceType: "Storm Damage Roof Repair",
     cta: "See how storm damage repair works",
@@ -85,7 +85,7 @@ export const services: Service[] = [
       "Standing seam and exposed-fastener systems installed to spec. We install shingles too, so the recommendation you get is based on your roof and your budget, not on what we happen to sell.",
     metaTitle: "Metal Roofing in Alabama | Metal vs. Shingles",
     metaDescription:
-      "Thinking about a metal roof in Alabama? We install metal and architectural shingles, so you get an honest comparison of cost, lifespan, heat, hail and resale.",
+      "Thinking about a metal roof in Alabama? We install metal and architectural shingles, so you get an honest comparison of cost, lifespan, heat and hail.",
     image: "proj-gray-hip-metal-breezeway-topdown",
     serviceType: "Metal Roofing",
     cta: "Compare metal and shingles",

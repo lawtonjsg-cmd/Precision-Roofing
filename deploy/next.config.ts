@@ -49,9 +49,8 @@ const nextConfig: NextConfig = {
       { source: "/project-spotlight", destination: "/projects", permanent: true },
       { source: "/project-spotlight.html", destination: "/projects", permanent: true },
       { source: "/index.html", destination: "/", permanent: true },
-      // Insurance claim help was folded into the storm and hail damage page.
-      { source: "/insurance-claims", destination: "/storm-damage", permanent: true },
-      { source: "/insurance-claims.html", destination: "/storm-damage", permanent: true },
+      // /insurance-claims is a live page again (9 December 2026); only the legacy .html form redirects.
+      { source: "/insurance-claims.html", destination: "/insurance-claims", permanent: true },
       ...legacyRoutes.map((slug) => ({
         source: `/${slug}.html`,
         destination: `/${slug}`,

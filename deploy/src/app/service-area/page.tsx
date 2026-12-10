@@ -17,7 +17,7 @@ const img = photo("proj-big-topdown-truck");
 
 export const metadata: Metadata = pageMetadata({
   title: "Service Area | Roofing Across Alabama | Precision Roofing",
-  description: "Precision Roofing Alabama serves the whole state, with crews working regularly in Montgomery, Birmingham, Huntsville, Auburn and Opelika, and Baldwin County.",
+  description: "Precision Roofing Alabama serves the whole state, with crews working regularly in Montgomery, Birmingham, Huntsville, Auburn, Opelika and Baldwin County.",
   path: "/service-area",
   image: img.src,
   imageAlt: img.alt,

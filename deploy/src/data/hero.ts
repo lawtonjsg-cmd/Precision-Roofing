@@ -40,7 +40,7 @@ export const heroMedia = {
     linkLabel: "See this roof",
   },
   /** Small label above the headline. */
-  eyebrow: "Alabama roofing contractor",
+  eyebrow: "Roofers in Opelika, AL, serving all of Alabama",
   headline: "Built with Precision. Protected for Years.",
   copy: "A roofing contractor locally owned in the River Region. We treat every project like it is our own home. Licensed & insured.",
 } as const;

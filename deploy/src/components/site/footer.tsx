@@ -51,8 +51,8 @@ function FacebookMark({ className }: { className?: string }) {
 /**
  * The footer, kept short at the owner's request: the logo with the tagline
  * and one line under it, the header's four links plus the Services, Service
- * area, Financing, Reviews and Join our team pages under a "Navigation" label (added 6 December 2026
- * so every page links the two indexes and the financing guide), phone, email and the Instagram, Facebook and
+ * area, Financing, Insurance claims, FAQ, Reviews and Join our team pages under a "Navigation" label (added 6 and 9 December 2026
+ * so every page links the two indexes, the financing guide, the claims page and the FAQ hub), phone, email and the Instagram, Facebook and
  * BBB profiles as small outlined buttons under "Contact", then the legal
  * line with the policies. The
  * service and area pages are reached from the homepage rail and stepper, the
@@ -79,6 +79,8 @@ export function Footer() {
                 { label: "Services", href: "/services" },
                 { label: "Service area", href: "/service-area" },
                 { label: "Financing", href: "/financing" },
+                { label: "Insurance claims", href: "/insurance-claims" },
+                { label: "FAQ", href: "/faq" },
                 { label: "Reviews", href: "/reviews" },
                 { label: "Join our team", href: "/join-our-team" },
               ].map((item) => (

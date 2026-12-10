@@ -1,4 +1,5 @@
 import type { PhotoKey } from "@/media";
+import { topicPages } from "./topic-pages";
 import type { Faq } from "./faqs";
 import { alabamaLawFaq } from "./faqs";
 import type { ServiceSlug } from "./services";
@@ -49,6 +50,10 @@ export type LongPage = {
   guide?: { lead: string; label: string; href: string };
   /** Set for the four services so the page carries Service JSON-LD. */
   serviceSlug?: ServiceSlug;
+  /** Pages that sit under "Roofing services" in the breadcrumb without being one of the four core services. */
+  section?: "services";
+  /** schema.org serviceType for a page that is a service but not one of the four core ones (commercial, emergency, FORTIFIED). */
+  serviceType?: string;
 };
 
 const call = "(334) 318-7255";
@@ -64,7 +69,7 @@ export const longPages: Record<string, LongPage> = {
     lead: "When a repair will not do, we tear off to the decking and rebuild to manufacturer spec. Most homes are finished in a single day, with your landscaping protected and the site left spotless.",
     metaTitle: "Roof Replacement in Alabama | Precision Roofing",
     metaDescription:
-      "Full roof replacement across Alabama by a CertainTeed certified contractor. Most homes done in a day. Free inspection, written estimate, financing available.",
+      "Full roof replacement across Alabama by a CertainTeed certified contractor. Most homes done in a day. Free inspection, written estimate, financing.",
     image: "proj-brick-twostory-aerial",
     caption: "Completed architectural shingle replacement on a two-story brick home, Alabama.",
     intro: {
@@ -251,10 +256,11 @@ export const longPages: Record<string, LongPage> = {
     path: "/storm-damage",
     name: "Storm & hail damage",
     serviceSlug: "storm-damage",
-    h1: "Storm & hail damage repair and insurance claim help in Alabama",
-    lead: "Storm just rolled through? Get a free, honest damage inspection from a local, licensed crew. If the damage is worth a claim, we document every bit of it and meet your adjuster on the roof so nothing legitimate gets missed. The claim stays yours.",
-    metaTitle: "Storm & Hail Damage Roofing and Claim Help in Alabama",
-    metaDescription: "Free storm and hail damage inspections in Alabama with photo documentation for your claim. We meet your adjuster on the roof. Call " + call + ".",
+    h1: "Storm and hail damage roof repair in Alabama",
+    lead: "Storm just rolled through? Get a free, honest damage inspection from a local, licensed crew. Minor damage gets repaired. Widespread damage gets documented, photo by photo, so if you decide to file a claim your adjuster sees everything. The claim stays yours.",
+    metaTitle: "Storm Damage Roof Repair in Alabama | Precision Roofing",
+    metaDescription: "Free storm and hail damage roof inspections across Alabama with photos of every finding. Licensed, insured repair crew. Call (334) 318-7255.",
+    guide: { lead: "Wondering how the insurance side works, and what Alabama law lets a roofer do?", label: "Read how roof insurance claims run in Alabama", href: "/insurance-claims" },
     image: "svc-insurance-photo2",
     caption: "New architectural shingles after storm damage, Alabama.",
     intro: {
@@ -293,11 +299,10 @@ export const longPages: Record<string, LongPage> = {
         ],
       },
       {
-        title: "How we help while staying inside Alabama law",
+        title: "Repair, replace, or claim: how we call it",
         paragraphs: [
-          "Here is something a lot of roofers will not tell you: in Alabama, a roofing contractor cannot legally negotiate your insurance claim for you. The claim belongs to you. A contractor who promises to fight your insurance company or get your claim approved is promising something the law does not let a roofer do, and that is exactly the kind of talk that gives storm work a bad name.",
-          "So here is what we actually do, and it is plenty. We inspect and photograph every bit of damage before you ever call your carrier. We meet your adjuster on the roof and point out what we found, so the decision gets made on complete evidence. We explain the estimate line by line in plain English so you know exactly what is covered. And once the scope is approved, we build the roof to that scope and document the finished work. If legitimate damage turns up mid-job, we document that too so you can request the supplement.",
-          "You make every decision. You never sign your claim over to us, and you should not sign it over to anybody. If a storm chaser has told you otherwise, come get a free second look from a local, licensed Alabama contractor and hear it straight.",
+          "A few wind-lifted shingles, a cracked pipe boot or a bent piece of flashing is a repair, and that is what we quote. Hail bruising or wind creasing across whole slopes is a different matter: patching it means paying to fix a surface that is failing everywhere at once, and it is usually the kind of sudden damage a homeowners policy exists for. We tell you which one you have, with the photos to show it, and the decision stays yours.",
+          "In Alabama a roofing contractor cannot legally negotiate your claim for you, and we do not pretend otherwise. What we do is document, meet the adjuster on the roof, and build to the approved scope. The insurance claims page explains the whole process, what the law allows, and how to spot a storm chaser who promises more.",
         ],
       },
     ],
@@ -312,10 +317,6 @@ export const longPages: Record<string, LongPage> = {
       },
       { q: "What does a storm damage inspection cost?", a: "Nothing. Our storm inspections are free, with no obligation. You get an honest assessment either way. If your roof is fine, we will be glad to tell you so." },
       {
-        q: "Will my insurance rates go up if I file a roof claim?",
-        a: "Storm damage is generally treated as an act of God claim, which insurers handle differently than at-fault claims. Regional rates often adjust after major storms whether or not you file. We cannot promise what your insurer will do, but we can make sure your claim is documented properly.",
-      },
-      {
         q: "How do I avoid storm-chaser roofing scams?",
         a: "A few tells: an out-of-state truck, pressure to sign the day they knock, a promise to handle or fight your insurance claim, and an ask for a big deposit up front. A trustworthy roofer shows you photos of the actual damage, gives you a written estimate, encourages you to take your time, and is licensed in Alabama. We are glad to be your second opinion before you sign anything.",
       },
@@ -323,18 +324,13 @@ export const longPages: Record<string, LongPage> = {
         q: "Should I call my insurance company or a roofer first?",
         a: "Get the roof inspected first. If the damage does not justify a claim, you avoid filing one unnecessarily. If it does, you will file with photo documentation already in hand, which makes the whole process smoother and harder to undervalue.",
       },
-      { q: "What does your insurance claim help cost me?", a: "Nothing extra. The inspection and documentation are free, and our job is quoted to the insurance scope of work. You typically pay only your policy deductible. Your policy sets that, not us." },
       {
-        q: "What if my claim gets denied or lowballed?",
-        a: "It happens, especially without good documentation. We provide detailed photos and a clear scope of work, meet the adjuster in person, and if something legitimate was missed we help you request a re-inspection with the evidence to back it up. We cannot promise an outcome; your insurer decides.",
-      },
-      {
-        q: "How long do I have to file a storm damage claim in Alabama?",
-        a: "Policies vary, but most give you a limited window, often one year from the storm date and sometimes less. Do not wait: damage gets harder to attribute to a specific storm as time passes. A free inspection now establishes the record.",
+        q: "Can you fix wind damage without replacing the whole roof?",
+        a: "Often, yes. A handful of creased or missing shingles can be replaced and the edges resealed, as long as the surrounding shingles are still sound enough to seal to. If the wind has lifted shingles across whole slopes, a repair stops making sense and we say so, with the photos to show why.",
       },
       alabamaLawFaq,
     ],
-    faqTitle: "Storm damage and insurance claim questions",
+    faqTitle: "Storm damage questions",
     cta: { title: "Think the storm got your roof?", lead: "Do not wait for the ceiling stain. Get a free storm damage inspection and an honest answer." },
     related: [
       { label: "Roof repair", href: "/roof-repairs" },
@@ -350,7 +346,7 @@ export const longPages: Record<string, LongPage> = {
     h1: "Metal roofing in Alabama, explained straight",
     lead: "We install both metal and architectural shingle roofs, so we have no dog in the fight. Here is the honest comparison, and how to tell which one your home and your plans actually call for.",
     metaTitle: "Metal Roofing in Alabama | Metal vs. Shingles",
-    metaDescription: "Thinking about a metal roof in Alabama? We install metal and architectural shingles, so you get an honest comparison of cost, lifespan, heat, hail and resale.",
+    metaDescription: "Thinking about a metal roof in Alabama? We install metal and architectural shingles, so you get an honest comparison of cost, lifespan, heat and hail.",
     image: "proj-gray-hip-metal-breezeway-topdown",
     caption: "Gray shingle hip roof with a standing seam metal breezeway roof, Alabama.",
     intro: {
@@ -580,7 +576,7 @@ export const longPages: Record<string, LongPage> = {
 };
 
 export const longPage = (slug: string): LongPage => {
-  const page = longPages[slug];
+  const page = longPages[slug] ?? topicPages[slug];
   if (!page) throw new Error("Unknown long page: " + slug);
   return page;
 };

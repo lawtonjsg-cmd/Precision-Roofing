@@ -3,6 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
+import { cityPageFor } from "@/data/city-pages";
 import { projectBySlug, projects, projectsInRegion, type Project } from "@/data/projects";
 import { processSteps } from "@/data/process";
 import { serviceAreas } from "@/data/service-areas";
@@ -109,7 +110,8 @@ async function ProjectBody({ params }: { params: Params }) {
   const specs = specsOf(project);
   const extra = project.gallery.filter((k) => k !== project.heroImage);
   const year = project.completed?.slice(0, 4);
-  const images = [project.heroImage, ...extra].map((k) => absoluteUrl(photo(k).src.src));
+  const images = [project.heroImage, ...extra].map((k) => ({ url: absoluteUrl(photo(k).src.src), caption: photo(k).alt }));
+  const cityPage = service ? cityPageFor(project.region, service.slug) : undefined;
 
   const cols = extra.length === 1 ? "" : extra.length % 3 === 0 ? "sm:grid-cols-2 lg:grid-cols-3" : "sm:grid-cols-2";
   const frame = extra.length === 1 ? "aspect-[16/9]" : "aspect-[4/3]";
@@ -205,6 +207,15 @@ async function ProjectBody({ params }: { params: Params }) {
                             </Link>
                           </span>
                         ))}
+                        .
+                      </>
+                    ) : null}
+                    {cityPage ? (
+                      <>
+                        {" "}
+                        <Link href={`/${cityPage.slug}`} className="text-on-navy underline decoration-khaki/60 underline-offset-4 hover:decoration-khaki">
+                          {cityPage.h1}
+                        </Link>
                         .
                       </>
                     ) : null}

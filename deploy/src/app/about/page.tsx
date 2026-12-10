@@ -9,7 +9,7 @@ import { Reveal } from "@/components/site/reveal";
 import { ClosingInvite } from "@/components/site/sections/closing-invite";
 import { ProcessStepper } from "@/components/site/sections/process-stepper";
 
-const title = "About Precision Roofing Alabama | Opelika Roofers";
+const title = "About Us | Precision Roofing Alabama, Opelika";
 const description =
   "Locally owned in Opelika by Cary Dean and Will Thornton. Licensed (HB # 41012), insured and CertainTeed certified, serving homeowners across Alabama.";
 

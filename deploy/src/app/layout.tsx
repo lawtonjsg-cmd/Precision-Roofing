@@ -3,7 +3,7 @@ import localFont from "next/font/local";
 import { Analytics } from "@vercel/analytics/next";
 import { business } from "@/data/business";
 import { isProduction, siteUrl } from "@/lib/site";
-import { localBusinessJsonLd } from "@/lib/seo";
+import { localBusinessJsonLd, webSiteJsonLd } from "@/lib/seo";
 import { Header } from "@/components/site/header";
 import { Footer } from "@/components/site/footer";
 import { MobileActionBar } from "@/components/site/mobile-action-bar";
@@ -85,6 +85,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <Footer />
         <MobileActionBar />
         <JsonLd data={localBusinessJsonLd()} />
+        <JsonLd data={webSiteJsonLd()} />
         <Analytics />
         <Tracking />
       </body>

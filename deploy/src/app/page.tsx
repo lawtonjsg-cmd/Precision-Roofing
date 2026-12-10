@@ -11,12 +11,14 @@ import { JsonLd } from "@/components/site/json-ld";
 import { homeFaqs } from "@/data/faqs";
 import { business } from "@/data/business";
 import { brand } from "@/media";
-import { faqJsonLd, pageMetadata } from "@/lib/seo";
+import { faqJsonLd, pageMetadata, webPageJsonLd } from "@/lib/seo";
 
-const title = business.name + " | Roofing Contractor, Opelika AL";
+/** The Opelika money phrase first, the brand last: the page is the Opelika Google profile's landing page (9 December 2026). */
+const title = "Roofers in Opelika, AL | " + business.name;
+const description = "Opelika roofers, licensed, insured and CertainTeed certified, serving all of Alabama. Roof replacement, repair, storm damage, metal. Free inspections.";
 const meta = pageMetadata({
   title,
-  description: "Licensed, insured, CertainTeed certified roofing across Alabama: roof replacement, repair, storm and hail damage and claim documentation. Free inspections.",
+  description,
   path: "/",
   image: brand.heroPoster.src,
   imageAlt: brand.heroPoster.alt,
@@ -35,6 +37,7 @@ export default function HomePage() {
       <AreasStepper />
       <FaqSection items={homeFaqs} tone="navy" eyebrow="FAQ" title="Straight answers to the roofing questions we hear most." />
       <ClosingInvite />
+      <JsonLd data={webPageJsonLd({ path: "/", name: title, description, image: brand.heroPoster.src.src })} />
       <JsonLd data={faqJsonLd(homeFaqs)} />
     </>
   );

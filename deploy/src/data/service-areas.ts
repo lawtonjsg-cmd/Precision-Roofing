@@ -41,10 +41,10 @@ export const serviceAreas: ServiceArea[] = [
     name: "Montgomery",
     region: "River Region",
     counties: ["Montgomery", "Autauga", "Elmore"],
-    h1: "Roofing contractor in Montgomery, AL",
-    metaTitle: "Roofing Contractor in Montgomery, AL | Precision Roofing",
+    h1: "Roofers in Montgomery, AL",
+    metaTitle: "Roofers in Montgomery, AL | Precision Roofing",
     metaDescription:
-      "Licensed, insured roofing contractor for Montgomery and the River Region. Roof replacement, repair and storm damage claims. Free inspections: (334) 318-7255.",
+      "Licensed, insured roofers for Montgomery and the River Region: roof replacement, repair, hail damage and claim documentation. Free inspections.",
     intro: [
       "Montgomery homeowners get a crew that knows these neighborhoods, these homes and these storms. When a spring hail line rolls through Pike Road or a summer thunderstorm strips shingles in Millbrook, you want a roofer who knows the difference between cosmetic wear and real damage. That is what the free inspection is for.",
       "Montgomery roofs face a tough combination: long stretches of heat and humidity that age asphalt shingles early, plus the severe spring storms and hail that track through Central Alabama every year. We inspect for both, document everything with photos, and give you an honest recommendation.",
@@ -60,10 +60,10 @@ export const serviceAreas: ServiceArea[] = [
     name: "Birmingham",
     region: "Birmingham Metro",
     counties: ["Jefferson", "Shelby"],
-    h1: "Roofing contractor in Birmingham, AL",
-    metaTitle: "Roofing Contractor in Birmingham, AL | Precision Roofing",
+    h1: "Roofers in Birmingham, AL",
+    metaTitle: "Roofers in Birmingham, AL | Precision Roofing",
     metaDescription:
-      "Roof replacement, repairs and hail and wind claims across Birmingham, Hoover, Vestavia Hills, Mountain Brook and Homewood. Free inspections: (334) 318-7255.",
+      "Roof replacement, repairs and hail and wind damage work across Birmingham, Hoover, Trussville and Shelby County. Licensed, insured. Free inspection.",
     intro: [
       "Birmingham sits in the heart of Dixie Alley, one of the most active severe-weather corridors in the country. Hail, straight-line winds and tornado-spawning storms hit Jefferson and Shelby County hard, and the damage is rarely something you can spot from the driveway.",
       "We give Birmingham homeowners a free, no-pressure inspection with photo documentation of every finding, so you know whether you are looking at a repair, a full replacement or a legitimate insurance claim. Over-the-mountain neighborhoods also bring heavy tree cover: impact damage, clogged valleys and shaded slopes are things we check every time.",
@@ -93,8 +93,8 @@ export const serviceAreas: ServiceArea[] = [
     name: "Huntsville",
     region: "North Alabama",
     counties: ["Madison", "Limestone", "Morgan"],
-    h1: "Roofing contractor in Huntsville, AL",
-    metaTitle: "Roofing Contractor in Huntsville, AL | Precision Roofing",
+    h1: "Roofers in Huntsville, AL",
+    metaTitle: "Roofers in Huntsville, AL | Precision Roofing",
     metaDescription:
       "Licensed, insured roofing contractor in Huntsville and Madison. Roof replacement, repair and hail or wind claims across North Alabama. Free inspections.",
     intro: [
@@ -159,8 +159,8 @@ export const serviceAreas: ServiceArea[] = [
     name: "Baldwin County",
     region: "Gulf Coast",
     counties: ["Baldwin"],
-    h1: "Roofing contractor in Baldwin County, AL",
-    metaTitle: "Roofing Contractor in Baldwin County, AL | Precision Roofing",
+    h1: "Roofers in Baldwin County, AL",
+    metaTitle: "Roofers in Baldwin County, AL | Precision Roofing",
     metaDescription:
       "Hurricane-ready roof replacement, repairs and storm claims in Daphne, Fairhope, Foley, Spanish Fort and Gulf Shores. FORTIFIED installs. Free inspections.",
     intro: [

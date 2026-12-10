@@ -10,7 +10,7 @@ import { ReviewsSection } from "@/components/site/sections/reviews-section";
 
 const { value, count, asOf, url } = business.rating;
 const title = `${business.name} Reviews | ${value.toFixed(1)} on Google`;
-const description = `Every Google review of ${business.name}, word for word: rated ${value.toFixed(1)} across ${count} reviews as of ${asOf}. Read them here or leave your own on Google.`;
+const description = `Every Google review of ${business.name}, word for word: rated ${value.toFixed(1)} across ${count} reviews as of ${asOf}. Read them, or leave your own on Google.`;
 
 export const metadata: Metadata = pageMetadata({
   title,

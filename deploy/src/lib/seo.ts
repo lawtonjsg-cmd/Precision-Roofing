@@ -51,6 +51,62 @@ export function pageMetadata({ title, description, path, image, imageAlt, type =
 }
 
 const orgId = `${siteUrl}/#organization`;
+const webSiteId = `${siteUrl}/#website`;
+/** The `@id` of a Service node, so the OfferCatalog, the service page and the city pages all name the same thing. */
+export const serviceId = (path: string) => `${absoluteUrl(path)}#service`;
+
+/** Services beyond the four in src/data/services.ts that have their own page (added 9 December 2026). */
+const extraOffers = [
+  { name: "Commercial & church roofing", serviceType: "Commercial Roofing", path: "/commercial-roofing" },
+  { name: "Emergency roof repair", serviceType: "Emergency Roof Repair", path: "/emergency-roof-repair" },
+  { name: "FORTIFIED Roof replacement", serviceType: "FORTIFIED Roof Installation", path: "/fortified-roof-alabama" },
+];
+
+/** schema.org WebSite for the whole site; every WebPage node points at it. */
+export function webSiteJsonLd() {
+  return {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    "@id": webSiteId,
+    url: siteUrl,
+    name: business.name,
+    inLanguage: "en-US",
+    publisher: { "@id": orgId },
+  };
+}
+
+/** schema.org WebPage (or a subtype) for one route, part of the WebSite and about the business. */
+export function webPageJsonLd({ path, name, description, type = "WebPage", image }: { path: string; name: string; description: string; type?: "WebPage" | "AboutPage" | "ContactPage" | "CollectionPage"; image?: string }) {
+  const url = absoluteUrl(path);
+  return {
+    "@context": "https://schema.org",
+    "@type": type,
+    "@id": `${url}#webpage`,
+    url,
+    name,
+    description,
+    inLanguage: "en-US",
+    isPartOf: { "@id": webSiteId },
+    about: { "@id": orgId },
+    ...(image ? { primaryImageOfPage: { "@type": "ImageObject", contentUrl: image, url: image } } : {}),
+  };
+}
+
+/** A Service node for a page that is not one of the four core services: a topic page, a service in one metro, a town. */
+export function serviceNodeJsonLd({ path, name, serviceType, description, areaServed, parent }: { path: string; name: string; serviceType: string; description: string; areaServed?: unknown; parent?: string }) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "Service",
+    "@id": serviceId(path),
+    name,
+    serviceType,
+    description,
+    url: absoluteUrl(path),
+    provider: { "@id": orgId },
+    areaServed: areaServed ?? { "@type": "State", name: "Alabama" },
+    ...(parent ? { isRelatedTo: { "@id": parent } } : {}),
+  };
+}
 
 /** schema.org RoofingContractor for the whole site. Facts come from src/data/business.ts only. */
 export function localBusinessJsonLd() {
@@ -88,9 +144,12 @@ export function localBusinessJsonLd() {
     hasOfferCatalog: {
       "@type": "OfferCatalog",
       name: "Roofing services",
-      itemListElement: services.map((s) => ({
+      itemListElement: [
+        ...services.map((s) => ({ name: s.name, serviceType: s.serviceType, path: s.href })),
+        ...extraOffers,
+      ].map((s) => ({
         "@type": "Offer",
-        itemOffered: { "@type": "Service", name: s.name, serviceType: s.serviceType, url: absoluteUrl(s.href) },
+        itemOffered: { "@type": "Service", "@id": serviceId(s.path), name: s.name, serviceType: s.serviceType, url: absoluteUrl(s.path) },
       })),
     },
     sameAs: Object.values(business.social),
@@ -107,6 +166,7 @@ export function serviceJsonLd(service: Service, path: string) {
   return {
     "@context": "https://schema.org",
     "@type": "Service",
+    "@id": serviceId(path),
     name: service.name,
     serviceType: service.serviceType,
     description: service.summary,
@@ -141,7 +201,7 @@ export function aboutPageJsonLd({ path, name, description }: { path: string; nam
     name,
     description,
     inLanguage: "en-US",
-    isPartOf: { "@type": "WebSite", url: siteUrl, name: business.name },
+    isPartOf: { "@id": webSiteId },
     about: { "@id": orgId },
     mainEntity: { "@id": orgId },
   };
@@ -158,7 +218,7 @@ export function contactPageJsonLd({ path, name, description }: { path: string; n
     name,
     description,
     inLanguage: "en-US",
-    isPartOf: { "@type": "WebSite", url: siteUrl, name: business.name },
+    isPartOf: { "@id": webSiteId },
     about: { "@id": orgId },
     mainEntity: { "@id": orgId },
   };
@@ -189,14 +249,19 @@ export function faqJsonLd(faqs: Faq[]) {
   };
 }
 
-/** Search title for a project page: the service and the town first, the brand last, under 60 characters. A project's own `metaTitle` wins. */
+/**
+ * Search title for a project page: the town, the service and the word
+ * "Project", so the eight case studies stop competing with the service-by-city
+ * pages for "roof replacement <town> al" (9 December 2026). Under 60
+ * characters. A project's own `metaTitle` wins.
+ */
 export function projectMetaTitle(project: Project) {
   const service = project.service.replace(/\b[a-z]/g, (c) => c.toUpperCase());
-  return project.metaTitle ?? `${service} in ${project.city}, AL | Precision Roofing`;
+  return project.metaTitle ?? `${project.city}, AL ${service} Project | Precision Roofing`;
 }
 
 /** schema.org CreativeWork for a finished roof: the title, the summary, every published photograph, the town and the service it illustrates. */
-export function projectJsonLd(project: Project, images: string[]) {
+export function projectJsonLd(project: Project, images: { url: string; caption: string }[]) {
   const url = absoluteUrl(`/projects/${project.slug}`);
   const material = [project.manufacturer, project.shingleLine, project.color].filter(Boolean).join(" ");
   return {
@@ -207,9 +272,9 @@ export function projectJsonLd(project: Project, images: string[]) {
     headline: project.title,
     description: project.summary,
     url,
-    image: images,
+    image: images.map((i) => ({ "@type": "ImageObject", contentUrl: i.url, url: i.url, caption: i.caption })),
     inLanguage: "en-US",
-    isPartOf: { "@type": "WebSite", url: siteUrl, name: business.name },
+    isPartOf: { "@id": webSiteId },
     creator: { "@id": orgId },
     about: { "@type": "Service", serviceType: project.service, provider: { "@id": orgId } },
     locationCreated: {

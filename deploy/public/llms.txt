@@ -13,11 +13,19 @@
 ## Services
 - [Roof replacement](https://www.precisionroofingalabama.com/roof-replacements)
 - [Roof repair](https://www.precisionroofingalabama.com/roof-repairs)
-- [Storm and hail damage, with insurance claim documentation](https://www.precisionroofingalabama.com/storm-damage)
+- [Storm and hail damage repair](https://www.precisionroofingalabama.com/storm-damage)
 - [Metal roofing](https://www.precisionroofingalabama.com/metal-roofing)
+- [Commercial and church roofing: steep-slope shingle and metal, with an Opelika church on record](https://www.precisionroofingalabama.com/commercial-roofing)
+- [Emergency roof repair: what to do in the first hour, hours Monday to Saturday 8 to 6](https://www.precisionroofingalabama.com/emergency-roof-repair)
+- [FORTIFIED Roof replacement: the IBHS standard, the Strengthen Alabama Homes grant, the insurance discount, two Fairhope roofs on record](https://www.precisionroofingalabama.com/fortified-roof-alabama)
 - [All services](https://www.precisionroofingalabama.com/services)
+
+## Guides and answers
+- [Roof insurance claims in Alabama: how a claim runs and what state law lets a roofer do](https://www.precisionroofingalabama.com/insurance-claims)
+- [What a new roof costs in Alabama: the factors, no made-up averages](https://www.precisionroofingalabama.com/roof-cost-alabama)
 - [Repair or replace? How we decide](https://www.precisionroofingalabama.com/repair-or-replace)
 - [Financing](https://www.precisionroofingalabama.com/financing)
+- [FAQ: roof life, choosing a roofer, cost, storms and insurance, materials](https://www.precisionroofingalabama.com/faq)
 
 ## Service areas
 - [Montgomery](https://www.precisionroofingalabama.com/montgomery)
@@ -26,6 +34,8 @@
 - [Auburn and Opelika](https://www.precisionroofingalabama.com/auburn-opelika)
 - [Baldwin County](https://www.precisionroofingalabama.com/baldwin-county)
 - [Full service area](https://www.precisionroofingalabama.com/service-area)
+- Service by city: /roof-repair-{montgomery,birmingham,huntsville,auburn,baldwin-county}-al, /roof-replacement-{same five}-al, /metal-roofing-{birmingham,baldwin-county}-al, e.g. https://www.precisionroofingalabama.com/roof-repair-birmingham-al
+- Towns with a documented roof: [Prattville](https://www.precisionroofingalabama.com/roofers-prattville-al), [Fairhope](https://www.precisionroofingalabama.com/roofers-fairhope-al)
 
 ## Company
 - [About](https://www.precisionroofingalabama.com/about)

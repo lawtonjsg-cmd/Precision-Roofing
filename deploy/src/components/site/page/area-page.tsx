@@ -1,21 +1,22 @@
-import Image from "next/image";
 import Link from "next/link";
 import type { Metadata } from "next";
 import { ArrowUpRight } from "lucide-react";
 import { areaBySlug, serviceAreas, type AreaSlug } from "@/data/service-areas";
 import { business } from "@/data/business";
+import { cityPagesInArea } from "@/data/city-pages";
 import { projectsInRegion } from "@/data/projects";
 import type { Faq } from "@/data/faqs";
 import { photo } from "@/media";
 import { absoluteUrl, siteUrl } from "@/lib/site";
-import { faqJsonLd, pageMetadata } from "@/lib/seo";
+import { faqJsonLd, pageMetadata, webPageJsonLd } from "@/lib/seo";
 import { JsonLd } from "@/components/site/json-ld";
 import { AlabamaMap } from "@/components/site/alabama-map";
 import { ClosingInvite } from "@/components/site/sections/closing-invite";
 import { FaqSection } from "@/components/site/sections/faq-section";
+import { FinishedRoofs } from "./finished-roofs";
 import { Block, Opener, Rule } from "./navy-blocks";
 import { Paragraphs } from "./split";
-import { ServiceLinks } from "./service-links";
+import { AreaServiceLinks } from "./service-links";
 
 function area(slug: AreaSlug) {
   const a = areaBySlug(slug);
@@ -59,6 +60,7 @@ export function AreaPageView({ slug }: { slug: AreaSlug }) {
   const faqs = areaFaqs(a.name);
   const others = serviceAreas.filter((o) => o.slug !== slug);
   const finished = projectsInRegion(slug);
+  const townPages = cityPagesInArea(slug).filter((p) => p.kind === "town");
   const counties = `${a.counties.length > 1 ? "Counties" : "County"}: ${a.counties.join(", ")}.`;
 
   return (
@@ -74,7 +76,20 @@ export function AreaPageView({ slug }: { slug: AreaSlug }) {
         caption={a.caption}
       />
 
-      <Block id="roofs-title" eyebrow="Local conditions" title={`What roofs in ${a.region} are up against`}>
+      <Block
+        id="roofs-title"
+        eyebrow="Local conditions"
+        title={`What roofs in ${a.region} are up against`}
+        aside={
+          <p className="mt-6 text-small text-on-navy-muted">
+            Storm behind the damage?{" "}
+            <Link href="/insurance-claims" className="text-on-navy underline decoration-khaki/60 underline-offset-4 hover:decoration-khaki focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-khaki">
+              How roof insurance claims work in Alabama
+            </Link>
+            .
+          </p>
+        }
+      >
         <Paragraphs
           tone="navy"
           items={[
@@ -84,8 +99,8 @@ export function AreaPageView({ slug }: { slug: AreaSlug }) {
         />
       </Block>
 
-      <Block id="services-title" eyebrow="Services" title={`What we do in ${a.name}`}>
-        <ServiceLinks tone="navy" />
+      <Block id="services-title" eyebrow="Services" title={`What we do in ${a.name}`} lead="Each service has its own page for this metro: what we see on roofs here, how the job runs, and the roofs we have finished nearby.">
+        <AreaServiceLinks area={slug} />
       </Block>
 
       {finished.length ? (
@@ -95,33 +110,7 @@ export function AreaPageView({ slug }: { slug: AreaSlug }) {
           title={`Roofs we have finished around ${a.name}`}
           lead="Each one photographed from the air when the job was done, with the manufacturer, the shingle and the town on record."
         >
-          <ul className="rule-top">
-            {finished.map((p) => {
-              const img = photo(p.heroImage);
-              const shingle = [p.manufacturer, p.shingleLine].filter(Boolean).join(" ");
-              return (
-                <li key={p.slug} className="rule-bottom">
-                  <Link
-                    href={`/projects/${p.slug}`}
-                    className="group/row grid grid-cols-[5.5rem_1fr] items-center gap-x-5 py-4 no-underline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-khaki sm:grid-cols-[8rem_1fr_auto]"
-                  >
-                    <span className="relative block aspect-[4/3] overflow-hidden rounded-xs bg-navy-700">
-                      <Image src={img.src} alt="" fill sizes="8rem" placeholder="blur" quality={60} className="object-cover" />
-                    </span>
-                    <span>
-                      <span className="block font-display text-h4 text-on-navy group-hover/row:underline">{p.name ?? p.shortTitle}</span>
-                      <span className="mt-1 block text-small text-on-navy-muted">
-                        {p.city}, AL.{shingle ? ` ${shingle}` : ""}
-                        {p.color ? ` in ${p.color}` : ""}
-                        {shingle || p.color ? "." : ""}
-                      </span>
-                    </span>
-                    <ArrowUpRight className="hidden size-5 text-khaki sm:block" aria-hidden="true" />
-                  </Link>
-                </li>
-              );
-            })}
-          </ul>
+          <FinishedRoofs projects={finished} />
         </Block>
       ) : null}
 
@@ -132,11 +121,20 @@ export function AreaPageView({ slug }: { slug: AreaSlug }) {
         lead={`${counties} If your town is not listed, call ${business.phone.display}; the list is where we work most, not a boundary.`}
       >
         <ul className="columns-2 gap-x-8 text-body text-on-navy sm:columns-3">
-          {a.towns.map((t) => (
-            <li key={t} className="rule-bottom break-inside-avoid py-2">
-              {t}
-            </li>
-          ))}
+          {a.towns.map((t) => {
+            const tp = townPages.find((p) => p.town === t);
+            return (
+              <li key={t} className="rule-bottom break-inside-avoid py-2">
+                {tp ? (
+                  <Link href={`/${tp.slug}`} className="text-on-navy underline decoration-khaki/60 underline-offset-4 hover:decoration-khaki focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-khaki">
+                    {t}
+                  </Link>
+                ) : (
+                  t
+                )}
+              </li>
+            );
+          })}
         </ul>
       </Block>
 
@@ -179,6 +177,7 @@ export function AreaPageView({ slug }: { slug: AreaSlug }) {
           areaServed: a.towns.map((t) => ({ "@type": "City", name: `${t}, AL` })),
         }}
       />
+      <JsonLd data={webPageJsonLd({ path: a.href, name: a.metaTitle, description: a.metaDescription, image: absoluteUrl(img.src.src) })} />
       <JsonLd data={faqJsonLd(faqs)} />
     </>
   );
