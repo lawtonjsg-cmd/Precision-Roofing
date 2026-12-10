@@ -378,7 +378,7 @@ export const topicPages: Record<string, LongPage> = {
         title: "When a tarp is the right call",
         paragraphs: [
           "A properly installed tarp is a legitimate emergency repair, not a brush-off. If a storm has opened the roof and more weather is coming, or if the damage is clearly a claim and the adjuster has not been out yet, a tarp keeps the house dry and preserves the evidence. We fasten tarps so they stay put in wind and we photograph the damage under them first.",
-          "Our hours are Monday to Saturday, 8 AM to 6 PM, and Sunday by appointment. We do not advertise around-the-clock service because we would rather tell you honestly when we can be there than promise an hour we cannot keep. After a major hail or wind event we work the hardest-hit areas first and say so.",
+          "Our hours are Monday to Friday, 8 AM to 6 PM, and Saturday, 8 AM to 2 PM; we are closed Sunday. We do not advertise around-the-clock service because we would rather tell you honestly when we can be there than promise an hour we cannot keep. After a major hail or wind event we work the hardest-hit areas first and say so.",
         ],
       },
       {
@@ -395,7 +395,7 @@ export const topicPages: Record<string, LongPage> = {
       },
       {
         q: "Do you offer 24-hour emergency roof repair?",
-        a: "We work Monday to Saturday, 8 AM to 6 PM, and Sunday by appointment, and we would rather be straight about that than promise around-the-clock service we cannot deliver. Leave a message outside those hours and we call first thing. In the meantime, the steps at the top of this page keep the damage from spreading.",
+        a: "We work Monday to Friday, 8 AM to 6 PM, and Saturday, 8 AM to 2 PM, and we would rather be straight about that than promise around-the-clock service we cannot deliver. Leave a message outside those hours and we call first thing. In the meantime, the steps at the top of this page keep the damage from spreading.",
       },
       {
         q: "What does an emergency roof repair cost?",

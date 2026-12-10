@@ -33,15 +33,22 @@ export const business = {
   insured: "Licensed and insured, with liability and workers' compensation coverage",
   certifications: ["CertainTeed certified contractor"],
   hours: [
-    { days: "Monday to Saturday", hours: "8 AM to 6 PM" },
-    { days: "Sunday", hours: "By appointment" },
+    { days: "Monday to Friday", hours: "8 AM to 6 PM" },
+    { days: "Saturday", hours: "8 AM to 2 PM" },
+    { days: "Sunday", hours: "Closed" },
   ],
   openingHoursSpecification: [
     {
       "@type": "OpeningHoursSpecification",
-      dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"],
+      dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
       opens: "08:00",
       closes: "18:00",
+    },
+    {
+      "@type": "OpeningHoursSpecification",
+      dayOfWeek: ["Saturday"],
+      opens: "08:00",
+      closes: "14:00",
     },
   ],
   owners: [

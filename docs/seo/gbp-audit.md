@@ -18,7 +18,7 @@ Read 9 December 2026 in the owner's Business Profile editor; changes made 9 and 
 | Social profiles | Instagram, Facebook, LinkedIn | Fine; Yelp, Nextdoor, BBB are not fields Google offers |
 | Location | No address shown; service-area business | Correct for a hidden-address business |
 | Service area | 20 areas: Auburn, Lanett, Opelika, Pike Road, Columbus GA, LaGrange GA, Wetumpka, Dadeville, Millbrook, Montgomery, Prattville, Phenix City, Salem, Valley, Harris County GA, Alexander City, Smiths Station, Beauregard, Fortson GA, Midland GA | Google caps the list at 20 and ignores it for ranking beyond the home-area radius. Montgomery, Prattville, Millbrook, Wetumpka and Pike Road belong to the Montgomery profile once it is verified. The Georgia towns stay: the marketer confirmed on 10 December that the company works in Georgia. Left unchanged |
-| Hours | Mon to Fri 7 AM to 6 PM, Sat 8 AM to 2 PM, Sun closed | The site says Mon to Sat 8 to 6. Third variant on Nextdoor. Owner must pick one; left unchanged |
+| Hours | Mon to Fri 7 AM to 6 PM, Sat 8 AM to 2 PM, Sun closed | Owner settled it 10 December: Mon to Fri 8 to 6, Sat 8 to 2, Sun closed. Weekday opening changed to 8 AM the same day (pending review); site data updated to match; Nextdoor already had these hours |
 | Attributes | "Offers online estimates" | True only in the sense of a phone estimate; inspections are on the roof. Left as is |
 | Services | 61 entries across nine categories (list below) | About a third describe work the site does not offer or duplicate another entry |
 | Products | Five "Services" products: Free Roof Inspection, Roof Leak Repair, Insurance Claim Management, Storm & Hail Damage Inspection, Full Roof Replacement, Architectural Shingle | Names and copy need the claim-law fix and page links; no metal or FORTIFIED product |
@@ -47,11 +47,11 @@ Decisions, by rule:
 - **Description** rewritten at 741 of 750 characters: licensed, insured roofing contractor for Opelika, Auburn and Lee County; the service list now names leak repair, storm and hail repair, metal roofing and FORTIFIED Roof installation; every job starts with a free inspection and written estimate; the claim stays in the homeowner's hands under Alabama law; CertainTeed certification and HB #41012; one-day replacements; financing; both owners named. "Nothing gets written off" and the tile and flat roofing mentions are gone.
 - **Website** changed to https://www.precisionroofingalabama.com/.
 - **Products** (category "Services", each linked to its page, copy scoped to Opelika, Auburn and Lee County): Free Roof Inspection (/free-inspection), Roof Leak Repair (/roof-repairs), Roof Insurance Claim Documentation (/insurance-claims, renamed from Insurance Claim Management), Storm & Hail Damage Inspection (/storm-damage), Roof Replacement, Architectural Shingle (/roof-replacements, renamed from Full Roof Replacement), and two new cards with site photos: Metal Roofing, Standing Seam & Exposed Fastener (/metal-roofing, gray hip-roof aerial) and FORTIFIED Roof Installation, Insurance Discount Eligible (/fortified-roof-alabama, Fairhope roof).
-- **Not changed**, by design: hours, service areas, attributes, opening date, social links, posts. See the owner questions below.
+- **Not changed**, by design: service areas, attributes, opening date, social links, posts. Hours were changed on 10 December once the owner answered (see the Hours row).
 
 ## Owner questions before the next pass
 
-1. Hours: the profile says Mon to Fri 7 to 6 and Sat 8 to 2; the site says Mon to Sat 8 to 6. Which is right?
+1. Hours: answered 10 December (Mon to Fri 8 to 6, Sat 8 to 2, Sun closed) and applied.
 2. Montgomery, Prattville, Millbrook, Wetumpka and Pike Road move to the Montgomery profile once it is verified.
 
 Answered 10 December: gutters, siding, framing, porch roofs, additions and attic insulation are not offered (removed from the profile); the Georgia towns stay.

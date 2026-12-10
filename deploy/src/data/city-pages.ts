@@ -61,7 +61,7 @@ export const cityPages: CityPage[] = [
       ],
     },
     faqs: [
-      { q: "How fast can you get to a leaking roof in Montgomery?", a: `Active leaks go to the front of the line. Call ${call} and we tell you honestly when we can be there and how to protect the inside of the house until then. Our hours are Monday to Saturday, 8 AM to 6 PM, and Sunday by appointment.` },
+      { q: "How fast can you get to a leaking roof in Montgomery?", a: `Active leaks go to the front of the line. Call ${call} and we tell you honestly when we can be there and how to protect the inside of the house until then. Our hours are Monday to Friday, 8 AM to 6 PM, and Saturday, 8 AM to 2 PM.` },
       { q: "Is hail damage in Montgomery a repair or an insurance claim?", a: "It depends on how far it goes. A few wind-lifted shingles after a thunderstorm are usually a straightforward repair. Widespread hail bruising across a slope usually means a claim is worth considering. We photograph everything and meet your adjuster on the roof; the decision to file, and the claim itself, stay with you, as Alabama law requires." },
       { q: "Do you repair roofs in Prattville, Wetumpka, Pike Road and Millbrook?", a: `Yes. We work across Montgomery, Autauga and Elmore counties, and the roofs on this page include a documented replacement in Pike Road and one in Prattville. ${free}` },
     ],
@@ -193,7 +193,7 @@ export const cityPages: CityPage[] = [
       ],
     },
     faqs: [
-      { q: "How fast can you get to a leaking roof in Huntsville?", a: `Active leaks go to the front of the line. Call ${call} and we tell you honestly when we can be there; Huntsville is a drive from our Opelika base, so we say so rather than promise an hour we cannot keep. Hours are Monday to Saturday, 8 AM to 6 PM, Sunday by appointment.` },
+      { q: "How fast can you get to a leaking roof in Huntsville?", a: `Active leaks go to the front of the line. Call ${call} and we tell you honestly when we can be there; Huntsville is a drive from our Opelika base, so we say so rather than promise an hour we cannot keep. Hours are Monday to Friday, 8 AM to 6 PM, and Saturday, 8 AM to 2 PM.` },
       { q: "How do I know if wind damaged my roof?", a: "From the ground: shingles or granules in the yard and gutters, a shingle tab lifted at the edge, or neighbors with tarps after the same storm. On the roof, which you should leave to us: creased shingles that lift by hand, torn sealant strips and bent flashing. None of it leaks on day one; all of it leaks eventually." },
       { q: "Do you repair roofs in Madison, Decatur and Athens?", a: `Yes. We work across Madison, Limestone and Morgan counties, including Madison, Decatur, Athens, Harvest, Meridianville, Owens Cross Roads and Hazel Green. ${free}` },
     ],
@@ -299,7 +299,7 @@ export const cityPages: CityPage[] = [
       ],
     },
     faqs: [
-      { q: "How fast can you get to a leaking roof in Baldwin County?", a: `Active leaks go to the front of the line, and after a named storm we work the hardest-hit areas first and tell you honestly when we can be there. Call ${call}. Hours are Monday to Saturday, 8 AM to 6 PM, Sunday by appointment.` },
+      { q: "How fast can you get to a leaking roof in Baldwin County?", a: `Active leaks go to the front of the line, and after a named storm we work the hardest-hit areas first and tell you honestly when we can be there. Call ${call}. Hours are Monday to Friday, 8 AM to 6 PM, and Saturday, 8 AM to 2 PM.` },
       { q: "Should a Gulf Coast repair be done to FORTIFIED standards?", a: "A repair cannot earn a FORTIFIED designation on its own; that comes with a full replacement evaluated by a certified evaluator. But the same details, ring-shank nails in the enhanced pattern, a sealed starter strip and a wider drip edge, make a repair hold better on the coast, and we use them." },
       { q: "Do you repair roofs in Daphne, Fairhope, Foley, Gulf Shores and Orange Beach?", a: `Yes, across Baldwin County: Daphne, Fairhope, Foley, Spanish Fort, Gulf Shores, Orange Beach, Robertsdale, Bay Minette, Loxley, Silverhill, Summerdale and Elberta. The two documented roofs on this page are in Fairhope. ${free}` },
     ],
