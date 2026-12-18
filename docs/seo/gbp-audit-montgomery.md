@@ -19,7 +19,7 @@ Verified by Google and read on 17 December 2026 in the Business Profile editor (
 | Attributes | Offers online estimates | Left as it was |
 | Services | Six Google defaults with no descriptions, one a duplicate (Roof damage repair) | No copy, no prices |
 | Products | None | Nothing linking a service to its page |
-| Reviews, photos, posts | Not read in this pass | See next steps |
+| Reviews, photos, posts | No reviews and no posts (read 17 December); photos not read | Post drafts in `gbp-post-drafts.md`; review link in `map-rank-tracking.md` |
 
 ## Profile fields changed
 
