@@ -47,12 +47,12 @@ Decisions, by rule:
 - **Description** rewritten at 741 of 750 characters: licensed, insured roofing contractor for Opelika, Auburn and Lee County; the service list now names leak repair, storm and hail repair, metal roofing and FORTIFIED Roof installation; every job starts with a free inspection and written estimate; the claim stays in the homeowner's hands under Alabama law; CertainTeed certification and HB #41012; one-day replacements; financing; both owners named. "Nothing gets written off" and the tile and flat roofing mentions are gone.
 - **Website** changed to https://www.precisionroofingalabama.com/.
 - **Products** (category "Services", each linked to its page, copy scoped to Opelika, Auburn and Lee County): Free Roof Inspection (/free-inspection), Roof Leak Repair (/roof-repairs), Roof Insurance Claim Documentation (/insurance-claims, renamed from Insurance Claim Management), Storm & Hail Damage Inspection (/storm-damage), Roof Replacement, Architectural Shingle (/roof-replacements, renamed from Full Roof Replacement), and two new cards with site photos: Metal Roofing, Standing Seam & Exposed Fastener (/metal-roofing, gray hip-roof aerial) and FORTIFIED Roof Installation, Insurance Discount Eligible (/fortified-roof-alabama, Fairhope roof).
-- **Not changed**, by design: service areas, attributes, opening date, social links, posts. Hours were changed on 10 December once the owner answered (see the Hours row).
+- **Not changed**, by design: attributes, opening date, social links, posts. Service areas were left alone until 17 December, when the five Montgomery-area towns moved to the Montgomery profile (owner question 2 below). Hours were changed on 10 December once the owner answered (see the Hours row).
 
 ## Owner questions before the next pass
 
 1. Hours: answered 10 December (Mon to Fri 8 to 6, Sat 8 to 2, Sun closed) and applied.
-2. Montgomery, Prattville, Millbrook, Wetumpka and Pike Road move to the Montgomery profile once it is verified.
+2. Montgomery, Prattville, Millbrook, Wetumpka and Pike Road: moved on 17 December 2026. The Montgomery profile was verified and set up that day (see `gbp-audit-montgomery.md`) and the five towns were taken off this profile's service area, which now lists 15 areas in Lee County, east Alabama and west Georgia (saved, pending review).
 
 Answered 10 December: gutters, siding, framing, porch roofs, additions and attic insulation are not offered (removed from the profile); the Georgia towns stay.
 

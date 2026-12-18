@@ -10,7 +10,7 @@ Starts the day the rebuild deploys. Owners: the outside marketer (site, profiles
 - Baseline report: Search Console clicks, impressions and average position for the tracked query set below; PSI mobile scores for home, one metro, one city page.
 
 ## Weeks 3–6: proof and profiles
-- Montgomery Google Business Profile goes live with the video; link it to `/montgomery`; its posts link `/roof-repair-montgomery-al` and the Prattville and Pike Road projects.
+- Montgomery Google Business Profile goes live with the video; link it to `/montgomery`; its posts link `/roof-repair-montgomery-al` and the Prattville and Pike Road projects. Done 17 December 2026 except the posts: verified, linked to `/montgomery`, description, services and product cards set (see `gbp-audit-montgomery.md`).
 - Document one new roof (photos, shingle, town, carrier if published) and publish it as a project page. Priority order by search demand and page gaps: Huntsville or Madison (no documented roof yet), Hoover or Trussville, Daphne or Foley, Phenix City.
 - Each documented roof in a 10 – 100 town unlocks its town page (`/roofers-<town>-al`) under the same template as Prattville and Fairhope.
 - Review requests after every finished roof; quote new reviews verbatim on `/reviews` and in the relevant metro FAQ.
