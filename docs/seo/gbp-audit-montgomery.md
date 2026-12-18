@@ -9,8 +9,8 @@ Verified by Google and read on 17 December 2026 in the Business Profile editor (
 | Name | Precision Roofing Alabama | Correct |
 | Primary category | Roofing contractor, no additional categories | Correct; Home builder is supported by the licence |
 | Description | Mentioned tile roofing, flat roofs, structural repair and "work directly with insurance adjusters" | Tile, flat and structural work are not offered; the adjuster line reads as claim negotiation, which Alabama law forbids |
-| Opening date | Blank | Left blank; the date is not known and was not invented |
-| Phone | (334) 318-7255 | Same number as the Opelika profile; see open items |
+| Opening date | Blank | Set to 18 November 2025, the Opelika profile's date, on the marketer's instruction the same day |
+| Phone | (334) 318-7255 | Same number as the Opelika profile; the marketer confirmed on 17 December that it stays |
 | Website | https://precisionroofingalabama.com/ | No www, and the homepage instead of the Montgomery page |
 | Social links | LinkedIn, Instagram, Facebook | Left as they were |
 | Address | None shown (service-area business) | Correct; the Montgomery base is a home |
@@ -27,7 +27,8 @@ Verified by Google and read on 17 December 2026 in the Business Profile editor (
 - **Additional category** Home builder added (the licence). Roofing contractor stays primary.
 - **Website** changed to https://www.precisionroofingalabama.com/montgomery, as decided on 8 December.
 - **Hours** Monday to Friday opening moved from 7:00 to 8:00 AM. Saturday 8 to 2 and Sunday closed were already right.
-- **Not changed**, by design: name, phone, service area, attributes, social links, opening date.
+- **Opening date** set to 18 November 2025, the same date the Opelika profile carries, as the marketer instructed (saved, pending).
+- **Not changed**, by design: name, phone, service area, attributes, social links.
 
 ## Services
 
@@ -65,9 +66,9 @@ On the same day Montgomery, Prattville, Millbrook, Wetumpka and Pike Road were t
 
 ## Open items
 
-1. **Opening date** is blank on the Montgomery profile. It needs the real month and year the company began working from Montgomery; ask the owner.
-2. **Phone**: both profiles use (334) 318-7255. A Montgomery number that rings the same phone would give the profile and its citations a distinct NAP (CITATIONS.md section 6). Owner's decision.
-3. **Review check**: confirm in a day or two that the pending edits published, in particular the description, the website link and the Home builder category.
+1. **Review check**: the description and the Home builder category were showing as current by the end of the day. The website edit carried Google's notice that it "is taking a little longer to review" and may take up to 7 days; until it publishes the profile still links https://precisionroofingalabama.com/. Check it again by 24 December.
+
+Closed on 17 December by the marketer: the opening date is the same as Opelika's (set, above), and the phone number stays (334) 318-7255 on both profiles, so Montgomery citations will carry that number.
 
 ## Next steps for this profile
 
