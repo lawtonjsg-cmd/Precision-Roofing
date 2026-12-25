@@ -56,6 +56,13 @@ export function CityPageView({ slug }: { slug: string }) {
     ...(service ? [{ href: service.href, label: `${service.name} across Alabama`, text: service.summary }] : []),
     { href: area.href, label: `Roofers in ${area.name}, AL`, text: `Every service, the towns we cover and the roofs we have finished around ${area.name}.` },
     ...siblings.map((s) => ({ href: `/${s.slug}`, label: s.h1, text: s.lead.split(". ")[0] + "." })),
+    { href: "/free-inspection", label: "Free roof inspection", text: `What the inspection covers, with photos of every finding and a written estimate, and how to book one around ${area.name}.` },
+    ...(p.service === "roof-repairs" || p.kind === "town"
+      ? [{ href: "/emergency-roof-repair", label: "Emergency roof repair in Alabama", text: "What to do about an active leak or storm damage before we get there, and how fast we can." }]
+      : []),
+    ...(p.service === "roof-replacements" || p.kind === "town"
+      ? [{ href: "/fortified-roof-alabama", label: "FORTIFIED Roof replacement in Alabama", text: "The wind-rated roof standard, the Strengthen Alabama Homes grant and the insurance discount that can follow." }]
+      : []),
     { href: "/insurance-claims", label: "Roof insurance claims in Alabama", text: "How a claim runs, what the law lets a roofer do, and how we document damage for your adjuster." },
     { href: "/roof-cost-alabama", label: "What a new roof costs in Alabama", text: "The factors that move the number, and how a free itemized estimate replaces guesswork." },
   ];

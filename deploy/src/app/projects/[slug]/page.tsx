@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { Suspense } from "react";
 import { cityPageFor } from "@/data/city-pages";
 import { projectBySlug, projects, projectsInRegion, type Project } from "@/data/projects";
 import { processSteps } from "@/data/process";
@@ -22,6 +21,13 @@ import { ClosingInvite } from "@/components/site/sections/closing-invite";
 type Params = PageProps<"/projects/[slug]">["params"];
 
 const label = "font-sans text-small font-medium tracking-[0.04em] text-khaki";
+
+/**
+ * A blocking route on purpose: the project is in the first HTML rather than
+ * streamed in after a placeholder, which is what search and AI crawlers read.
+ * Every project is prerendered at build time, so nothing actually waits.
+ */
+export const instant = false;
 
 export async function generateStaticParams() {
   return projects.map((p) => ({ slug: p.slug }));
@@ -64,37 +70,16 @@ const specsOf = (p: Project) =>
  * metro named under it; the company's four steps beside the service this
  * roof belongs to (so every project page carries the process and links its
  * service page, added 6 December 2026); the rest of the photographs; and the
- * same closing invitation as the homepage. The page shell (header,
- * footer, closing invitation) is shared by every project and prefetched once;
- * everything that depends on the slug streams in inside the Suspense boundary,
- * so navigations stay instant.
+ * same closing invitation as the homepage. The project is rendered into the
+ * page's first HTML (no streaming placeholder), so a crawler that does not run
+ * scripts still reads the title, the job and the specification inside <main>.
  */
-export default function ProjectPage({ params }: PageProps<"/projects/[slug]">) {
+export default async function ProjectPage({ params }: PageProps<"/projects/[slug]">) {
   return (
     <>
-      <Suspense fallback={<ProjectFallback />}>
-        <ProjectBody params={params} />
-      </Suspense>
+      <ProjectBody params={params} />
       <ClosingInvite />
     </>
-  );
-}
-
-/** Placeholder with the same proportions as the loaded page, so nothing jumps when the project arrives. */
-function ProjectFallback() {
-  return (
-    <div aria-busy="true" aria-label="Loading project" role="status" className="theme-navy bg-navy">
-      <div className="container-site pt-8 pb-6 sm:pt-12 lg:pt-20 lg:pb-10">
-        <div className="h-5 w-48 rounded-xs bg-navy-700" />
-        <div className="mt-8 h-5 w-32 rounded-xs bg-navy-700 lg:mt-10" />
-        <div className="mt-4 h-12 w-3/4 max-w-4xl rounded-xs bg-navy-700 lg:h-16" />
-        <div className="mt-5 h-5 w-40 rounded-xs bg-navy-700" />
-        <div className="mt-8 aspect-[4/3] rounded-xs bg-navy-700 md:aspect-[16/9] lg:mt-10" />
-      </div>
-      <div className="container-site rule-top py-12 lg:py-20">
-        <div className="h-10 w-2/3 max-w-4xl rounded-xs bg-navy-700" />
-      </div>
-    </div>
   );
 }
 

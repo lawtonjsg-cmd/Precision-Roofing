@@ -34,6 +34,14 @@ export function ServiceLinks({ tone = "paper", className }: { tone?: "paper" | "
  * this metro where one exists (roof repair and replacement everywhere, metal in
  * Birmingham and Baldwin County) and the statewide page otherwise.
  */
+/** Statewide pages every metro page links under its four services, so none of them hangs off the Services index alone. */
+const statewide = [
+  { href: "/emergency-roof-repair", label: "Emergency roof repair", text: "An active leak or storm damage: what to do first, and how we get a roof made safe." },
+  { href: "/commercial-roofing", label: "Commercial and church roofing", text: "Steep-slope shingle and metal roofs on churches and commercial buildings." },
+  { href: "/fortified-roof-alabama", label: "FORTIFIED Roof replacement", text: "The wind-rated roof standard, the Strengthen Alabama Homes grant and the insurance discount that can follow." },
+  { href: "/free-inspection", label: "Free roof inspection", text: "The whole roof checked, a photo of every finding and a written, itemized estimate." },
+];
+
 export function AreaServiceLinks({ area, className }: { area: AreaSlug; className?: string }) {
   return (
     <ul className={cn("rule-top", className)}>
@@ -52,6 +60,18 @@ export function AreaServiceLinks({ area, className }: { area: AreaSlug; classNam
           </li>
         );
       })}
+      {statewide.map((s) => (
+        <li key={s.href} className="rule-bottom">
+          <Link
+            href={s.href}
+            className="group/row grid gap-1.5 py-5 no-underline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-khaki md:grid-cols-[minmax(11rem,1fr)_2fr_auto] md:gap-x-8"
+          >
+            <h3 className="font-display text-h4 text-on-navy group-hover/row:underline">{s.label}</h3>
+            <p className="measure text-small text-on-navy-muted">{s.text}</p>
+            <ArrowUpRight className="hidden size-5 self-start text-khaki md:block" aria-hidden="true" />
+          </Link>
+        </li>
+      ))}
     </ul>
   );
 }

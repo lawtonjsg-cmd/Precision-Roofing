@@ -2,9 +2,12 @@ import type { Metadata } from "next";
 import { business } from "@/data/business";
 import type { Faq } from "@/data/faqs";
 import type { Step } from "@/data/process";
+import { serviceAreas } from "@/data/service-areas";
 import { photo } from "@/media";
 import { faqJsonLd, pageMetadata } from "@/lib/seo";
 import { JsonLd } from "@/components/site/json-ld";
+import { LinkRows } from "@/components/site/page/link-rows";
+import { Block } from "@/components/site/page/navy-blocks";
 import { ContactPanel } from "@/components/site/sections/contact-panel";
 import { ProcessStepper } from "@/components/site/sections/process-stepper";
 import { FaqSection } from "@/components/site/sections/faq-section";
@@ -28,7 +31,18 @@ const includes: Step[] = [
   { title: "An honest recommendation", text: "If a repair will do, that is the quote. If the roof has a few good years left, we say so and you call us when it is time. No pressure to decide in the driveway." },
 ];
 
+/** Where the inspection is offered: the five metros the company works in, each linked to its own page (added 24 December 2026). */
+const where = serviceAreas.map((a) => ({
+  href: a.href,
+  label: `${a.name}, AL`,
+  text: `Free roof inspections in ${a.towns.slice(0, 4).join(", ")} and the rest of ${a.counties.length > 1 ? `${a.counties.slice(0, -1).join(", ")} and ${a.counties[a.counties.length - 1]} counties` : `${a.counties[0]} County`}.`,
+}));
+
 const faqs: Faq[] = [
+  {
+    q: "Where do you offer free roof inspections?",
+    a: `Anywhere we work in Alabama: ${serviceAreas.slice(0, -1).map((a) => a.name).join(", ")} and ${serviceAreas[serviceAreas.length - 1].name}, and the towns around each. The inspection, the photos and the written estimate cost nothing in any of them, with no trip charge.`,
+  },
   { q: "Is it really free?", a: "Yes, completely free and with no obligation. There is no charge whether you hire us or not, and nobody is going to call you six times afterward." },
   { q: "How soon can you come out?", a: "Usually within a few days anywhere we work, and sooner after a storm. Active leaks go to the front of the line: call and we will move you up." },
   { q: "Do I need to be home?", a: "It helps, so we can walk you through what we found and photograph anything inside the house, but it is not required. We can inspect the roof and go over the photos with you by phone." },
@@ -46,7 +60,10 @@ export default function FreeInspectionPage() {
       <div className="theme-navy rule-top bg-navy" />
       <ProcessStepper id="includes-title" eyebrow="What is included" title="What the free inspection includes" steps={includes} noun="item" listLabel="What is included" />
 
-      <div className="theme-navy rule-top bg-navy" />
+      <Block id="where-title" eyebrow="Where we inspect" title="Free roof inspections across Alabama">
+        <LinkRows items={where} ariaLabel="Areas where we offer free roof inspections" />
+      </Block>
+
       <FaqSection items={faqs} tone="navy" eyebrow="FAQ" title="Questions about the free inspection." />
 
       <JsonLd data={faqJsonLd(faqs)} />

@@ -140,6 +140,7 @@ export const cityPages: CityPage[] = [
       ],
     },
     faqs: [
+      { q: "Do you install shingle roofs in Birmingham?", a: "Yes. Asphalt shingle roofing is most of what we replace around Birmingham. Both documented roofs on this page are architectural shingle roofs: CertainTeed Landmark in Weathered Wood on a brick home in Pinson, and CertainTeed Weathered Wood on a home in Chelsea. We also install metal, and the estimate can show both." },
       { q: "How long does a roof replacement take in Birmingham?", a: "Most homes are finished in a single day. Larger or more complex roofs may take two, and the heavy tree cover in some over-the-mountain neighborhoods can slow staging a little. You get a realistic timeline before we start, and you can stay home the whole time." },
       { q: "Will a new roof in Birmingham stand up to hail?", a: "No shingle is hail-proof, but a properly installed architectural shingle resists it far better than an aged one whose sealant and granules are gone. Impact-rated shingles are an option worth pricing if you have been hit more than once; we will show you both on the estimate. Metal is the other route, and we install both." },
       { q: "What will a new roof cost in Birmingham?", a: "It comes down to the size and pitch of the roof, the number of layers coming off, any soft decking, and the shingle line. The inspection and the itemized written estimate are free, so you get a real number for your roof rather than a regional average." },

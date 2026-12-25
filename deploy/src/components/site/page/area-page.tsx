@@ -99,7 +99,7 @@ export function AreaPageView({ slug }: { slug: AreaSlug }) {
         />
       </Block>
 
-      <Block id="services-title" eyebrow="Services" title={`What we do in ${a.name}`} lead="Each service has its own page for this metro: what we see on roofs here, how the job runs, and the roofs we have finished nearby.">
+      <Block id="services-title" eyebrow="Services" title={`What we do in ${a.name}`} lead="Each of the four core services has its own page for this metro: what we see on roofs here, how the job runs, and the roofs we have finished nearby. The rest are covered statewide.">
         <AreaServiceLinks area={slug} />
       </Block>
 
